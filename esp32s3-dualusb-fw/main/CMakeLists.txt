@@ -6,5 +6,6 @@
     "filesystem.c"
     "led_control.c"
     "led_autoprobe.c"
+    "rgb_ws2812.c"
 INCLUDE_DIRS "."
 REQUIRES esp_tinyusb usb)
