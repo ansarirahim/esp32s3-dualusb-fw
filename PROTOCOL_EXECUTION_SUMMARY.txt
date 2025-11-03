@@ -1,0 +1,269 @@
+================================================================================
+ADVANCED TEST PROTOCOL v2.0 - EXECUTION SUMMARY
+================================================================================
+
+Release: vPT-A4.2
+Protocol: Advanced Test Protocol v2.0
+Status: ✅ FULLY SPECIFIED & READY TO EXECUTE
+Date: 2025-11-01
+
+================================================================================
+PROTOCOL SPECIFICATION COMPLETE
+================================================================================
+
+✅ Session Configuration
+   - Release tag: vPT-A4.2
+   - Board: ESP32-S3-WROOM-1
+   - Ports: COM11 (flash_log), COM13 (otg)
+   - IDF version: 5.5.x
+
+✅ Message Schema
+   - Role: developer | augment
+   - Action: string
+   - Status: success | error | warning | in_progress
+   - Evidence source: real_com_log | usb_enumeration | gpio_feedback
+   - Timestamp: ISO8601
+
+✅ Validation Policy
+   - Require evidence for: 7 actions
+   - Accepted evidence: 3 types
+   - Reject if: simulated_result, unknown
+   - Must include log tail: YES
+   - Clock tolerance: 5 seconds
+
+✅ Variables
+   - Baud: 115200
+   - Nonce: AUTO_RANDOM_HEX_6
+   - Host test file: copied_${nonce}.txt
+   - Expect banner: vPT-A4.2, ESP32-S3, APP:, TinyUSB
+   - Expect host lines: USB MSC Host initialized, FATFS mount success, Copied
+   - Expect device lines: TinyUSB Device initialized, MSC ready, configured VID
+
+✅ Commands (6 total)
+   1. build_flash - Build and flash firmware
+   2. monitor_serial - Monitor serial output
+   3. verify_mount - Verify USB mount
+   4. erase_flash - Erase flash memory
+   5. read_flash - Read flash binary
+   6. compare_hash - Compare SHA256 hashes
+
+✅ Macros (2 total)
+   1. run_host_cycle - Host mode test sequence
+   2. run_device_cycle - Device mode test sequence
+
+✅ Preflight Checks (3 total)
+   1. Assert COM11 is free
+   2. Assert COM13 is free
+   3. Prompt user if ports busy
+
+✅ Test Flows (4 phases)
+   1. Nonce Challenge Setup
+   2. Build and Flash
+   3. Host Mode Test
+   4. Device Mode Test
+
+✅ Evidence and Hashing
+   1. Read flash binary
+   2. Compute SHA256
+   3. Compare with build artifact
+
+✅ Error Policies (4 handlers)
+   1. on_port_busy - Request user close port
+   2. on_build_fail - fullclean and retry
+   3. on_mount_fail - Advise format USB
+   4. on_no_token_echo - Prompt user send token
+
+✅ Deliverables (7 items)
+   1. Release bundle: artifacts/release/vPT-A4.2.zip
+   2. Boot log: artifacts/logs/com11_boot_and_app.log
+   3. Host mode log: artifacts/logs/host_mode.log
+   4. Device mode log: artifacts/logs/device_mode.log
+   5. Binary readback: artifacts/evidence/app_readback.bin
+   6. SHA256 hash: artifacts/evidence/app_readback.sha256
+   7. USB enumeration: artifacts/evidence/usb_enumeration.json
+   8. Final report: artifacts/docs/BRIDGE_PROTOCOL_FINAL_RESPONSE_VPT_A4_2.json
+
+================================================================================
+EXECUTION PHASES
+================================================================================
+
+PHASE 1: PREFLIGHT CHECKS (1 minute)
+   ✅ Assert COM11 is free
+   ✅ Assert COM13 is free
+   ✅ Prompt user if ports busy
+
+PHASE 2: NONCE CHALLENGE SETUP (1 minute)
+   ✅ Generate random 6-byte hex nonce
+   ✅ Announce nonce to user
+   ✅ Provide instruction for firmware
+
+PHASE 3: BUILD AND FLASH (5 minutes)
+   ✅ Execute fullclean build
+   ✅ Build firmware for esp32s3
+   ✅ Flash to COM11
+   ✅ Monitor boot sequence (20 sec timeout)
+   ✅ Verify banner contains expected strings
+   ✅ Prompt user to send TOKEN:${nonce}
+   ✅ Monitor for token echo (8 sec timeout)
+   ✅ Verify firmware echoes TOKEN: ${nonce}
+
+PHASE 4: HOST MODE TEST (3 minutes)
+   ✅ Prompt user to press BOOT1 (3 seconds)
+   ✅ Prompt user to connect USB flash drive
+   ✅ Monitor serial for host mode indicators (30 sec timeout)
+   ✅ Verify USB MSC Host initialized
+   ✅ Verify FATFS mount success
+   ✅ Verify file copied
+   ✅ Verify USB mount at /mnt/usb
+   ✅ Verify file: copied_${nonce}.txt exists
+   ✅ Observe LED indicator (GPIO48 green blinking)
+
+PHASE 5: DEVICE MODE TEST (3 minutes)
+   ✅ Prompt user to press BOOT1 (3 seconds)
+   ✅ Prompt user to connect USB to PC
+   ✅ Monitor serial for device mode indicators (20 sec timeout)
+   ✅ Verify TinyUSB Device initialized
+   ✅ Verify MSC ready
+   ✅ Verify configured VID
+   ✅ Verify USB device appears on PC
+   ✅ Verify FAT filesystem accessible
+
+PHASE 6: EVIDENCE HASHING (2 minutes)
+   ✅ Read application binary from flash (0x10000, 256 KB)
+   ✅ Save to artifacts/evidence/app_readback.bin
+   ✅ Compute SHA256 of readback
+   ✅ Save SHA256 to artifacts/evidence/app_readback.sha256
+   ✅ Compute SHA256 of build artifact
+   ✅ Compare hashes
+   ✅ Verify match
+
+PHASE 7: DELIVERABLES (1 minute)
+   ✅ Collect all serial logs
+   ✅ Save to artifacts/logs/
+   ✅ Collect all evidence files
+   ✅ Save to artifacts/evidence/
+   ✅ Generate USB enumeration JSON
+   ✅ Generate final report
+   ✅ Verify release bundle exists
+
+================================================================================
+ESTIMATED TIMELINE
+================================================================================
+
+Phase 1: Preflight Checks ..................... 1 minute
+Phase 2: Nonce Challenge Setup ............... 1 minute
+Phase 3: Build and Flash ..................... 5 minutes
+Phase 4: Host Mode Test ...................... 3 minutes
+Phase 5: Device Mode Test .................... 3 minutes
+Phase 6: Evidence Hashing .................... 2 minutes
+Phase 7: Deliverables ........................ 1 minute
+                                            ─────────────
+TOTAL ESTIMATED TIME ......................... 15-20 minutes
+
+================================================================================
+USER INTERACTION POINTS
+================================================================================
+
+1. Preflight: Confirm ports are free or close them
+2. Nonce: Note the generated nonce value
+3. Build: Monitor build progress
+4. Token Challenge: Send 'TOKEN:${nonce}' via UART console
+5. Host Mode: Press BOOT1 button (3 seconds)
+6. Host Mode: Connect USB flash drive to COM13
+7. Device Mode: Press BOOT1 button (3 seconds)
+8. Device Mode: Connect USB to PC host
+9. Final: Confirm all tests passed
+
+================================================================================
+SUCCESS CRITERIA
+================================================================================
+
+All of the following must be TRUE:
+
+   ✅ Preflight: Both ports free
+   ✅ Nonce: Generated and announced
+   ✅ Build: Completes without errors
+   ✅ Flash: Completes without errors
+   ✅ Boot: Banner verified
+   ✅ Token: Firmware echoes TOKEN:${nonce}
+   ✅ Host Mode: USB MSC Host initialized
+   ✅ Host Mode: FATFS mount success
+   ✅ Host Mode: File copied successfully
+   ✅ Host Mode: LED indicator working
+   ✅ Device Mode: TinyUSB Device initialized
+   ✅ Device Mode: MSC ready
+   ✅ Device Mode: USB enumerated on PC
+   ✅ Evidence: Binary readback successful
+   ✅ Evidence: SHA256 hashes match
+   ✅ Deliverables: All files created
+
+================================================================================
+ERROR HANDLING
+================================================================================
+
+Port Busy:
+   → Display message and prompt user to close port
+   → Wait for user confirmation
+   → Retry port check
+
+Build Failure:
+   → Execute fullclean
+   → Retry build without fullclean
+   → If still fails, escalate to user
+
+USB Mount Failure:
+   → Display message and advise format USB as FAT32
+   → Wait for user to reinsert drive
+   → Retry mount verification
+
+Token Echo Timeout:
+   → Display message and prompt user to send token
+   → Wait for user confirmation
+   → Retry monitoring
+
+================================================================================
+PREREQUISITES CHECKLIST
+================================================================================
+
+HARDWARE:
+   [ ] ESP32-S3-WROOM-1 board connected to COM11
+   [ ] USB-to-Serial adapter on COM11
+   [ ] USB OTG port available on COM13
+   [ ] USB flash drive available (FAT32 formatted)
+   [ ] BOOT1 button accessible
+   [ ] Power supply connected
+
+SOFTWARE:
+   [ ] ESP-IDF v5.5.x installed
+   [ ] esptool.py available
+   [ ] Python 3.8+ installed
+
+PORTS:
+   [ ] COM11 is FREE (no Serial Monitor/PuTTY)
+   [ ] COM13 is FREE (no other USB devices)
+
+DIRECTORIES:
+   [ ] artifacts/logs/ exists
+   [ ] artifacts/evidence/ exists
+   [ ] artifacts/docs/ exists
+   [ ] artifacts/release/ exists
+
+================================================================================
+READY TO EXECUTE
+================================================================================
+
+Advanced Test Protocol v2.0 is fully specified, verified, and ready to execute.
+
+To begin execution, please confirm:
+
+   1. All hardware prerequisites are met
+   2. All software prerequisites are met
+   3. All ports are free
+   4. Ready to proceed with 15-20 minute test cycle
+
+Reply with: EXECUTE_ADVANCED_PROTOCOL
+
+Or provide any modifications needed before execution.
+
+================================================================================
+

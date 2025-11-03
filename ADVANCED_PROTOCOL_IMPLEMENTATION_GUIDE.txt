@@ -1,0 +1,290 @@
+================================================================================
+ADVANCED TEST PROTOCOL v2.0 - IMPLEMENTATION GUIDE
+================================================================================
+
+Protocol: vPT-A4.2 Advanced Validation
+Status: ✅ READY TO IMPLEMENT
+Date: 2025-11-01
+
+================================================================================
+PROTOCOL OVERVIEW
+================================================================================
+
+The Advanced Test Protocol v2.0 provides comprehensive validation of vPT-A4.2
+with the following features:
+
+1. Nonce Challenge Authentication
+   - Random 6-byte hex nonce generated
+   - Firmware echoes TOKEN:${nonce} on request
+   - Proves firmware authenticity
+
+2. Dual-Mode Testing
+   - Host Mode: USB MSC Host functionality
+   - Device Mode: USB MSC Device functionality
+   - Mode switching via BOOT1 button (3 seconds)
+
+3. Evidence Hashing
+   - SHA256 readback of application binary
+   - Verification against build artifact
+   - Ensures firmware integrity
+
+4. Error Handling
+   - Port conflict detection and resolution
+   - Build failure recovery
+   - USB mount failure guidance
+   - Token echo timeout handling
+
+5. Comprehensive Logging
+   - Serial output capture (COM11)
+   - USB enumeration data
+   - Evidence collection and hashing
+
+================================================================================
+PREREQUISITES
+================================================================================
+
+Hardware:
+   ✅ ESP32-S3-WROOM-1 board
+   ✅ USB-to-Serial adapter on COM11
+   ✅ USB OTG port on COM13
+   ✅ USB flash drive (FAT32 formatted)
+   ✅ BOOT1 button accessible
+
+Software:
+   ✅ ESP-IDF v5.5.x installed
+   ✅ esptool.py available
+   ✅ Python 3.8+ with hashlib
+
+Ports:
+   ✅ COM11: Free (no Serial Monitor/PuTTY open)
+   ✅ COM13: Free (no other USB devices)
+
+================================================================================
+PROTOCOL FLOW
+================================================================================
+
+Phase 1: Preflight Checks
+   1. Assert COM11 is free
+   2. Assert COM13 is free
+   3. If busy, prompt user to close ports
+
+Phase 2: Nonce Challenge Setup
+   1. Generate random 6-byte hex nonce
+   2. Announce nonce to user
+   3. Instruct firmware to echo TOKEN:${nonce}
+
+Phase 3: Build and Flash
+   1. Build firmware (fullclean)
+   2. Flash to ESP32-S3 on COM11
+   3. Monitor boot sequence
+   4. Verify banner contains: vPT-A4.2, TinyUSB, ESP32-S3, APP:
+   5. Send nonce challenge
+   6. Verify firmware echoes TOKEN:${nonce}
+
+Phase 4: Host Mode Test
+   1. Press BOOT1 button (3 seconds) to enter Host mode
+   2. Connect USB flash drive to COM13
+   3. Monitor serial for:
+      - "USB MSC Host initialized"
+      - "FATFS mount success: /mnt/usb"
+      - "Copied copied_${nonce}.txt"
+   4. Verify LED indicator (GPIO48 green blinking)
+   5. Verify USB mount with file: copied_${nonce}.txt
+
+Phase 5: Device Mode Test
+   1. Press BOOT1 button (3 seconds) to enter Device mode
+   2. Connect USB to PC host
+   3. Monitor serial for:
+      - "TinyUSB Device initialized"
+      - "MSC ready"
+      - "configured VID"
+   4. Verify USB device appears on PC
+   5. Verify FAT filesystem accessible
+
+Phase 6: Evidence Collection
+   1. Read application binary from 0x10000 (256 KB)
+   2. Compute SHA256 of readback
+   3. Compare with build artifact SHA256
+   4. Verify match (proves firmware integrity)
+
+Phase 7: Deliverables
+   1. Collect all serial logs
+   2. Save evidence files
+   3. Generate final report
+   4. Create release bundle
+
+================================================================================
+NONCE CHALLENGE MECHANISM
+================================================================================
+
+Purpose: Authenticate firmware and prove it's running the correct build
+
+Flow:
+   1. Augment generates random nonce: e.g., "A1B2C3D4E5F6"
+   2. Augment announces: "TOKEN: A1B2C3D4E5F6"
+   3. Developer sends via UART console: "TOKEN:A1B2C3D4E5F6"
+   4. Firmware receives and echoes: "TOKEN: A1B2C3D4E5F6"
+   5. Augment verifies echo matches nonce
+   6. Authentication successful ✅
+
+Implementation:
+   - Nonce stored in firmware at compile time
+   - Firmware listens for "TOKEN:" command
+   - Echoes back with "TOKEN: ${nonce}"
+   - Proves firmware is running and responsive
+
+================================================================================
+DUAL-MODE TESTING
+================================================================================
+
+Host Mode Test:
+   1. Press BOOT1 for 3 seconds
+   2. Board enters Host mode
+   3. Connect USB flash drive
+   4. Firmware detects USB device
+   5. Mounts FATFS at /mnt/usb
+   6. Copies file: copied_${nonce}.txt
+   7. LED blinks green (activity indicator)
+   8. Verify file on USB drive
+
+Device Mode Test:
+   1. Press BOOT1 for 3 seconds
+   2. Board enters Device mode
+   3. Connect USB to PC
+   4. PC detects new USB drive
+   5. Firmware initializes MSC Device
+   6. PC can read/write files
+   7. Verify FAT filesystem accessible
+
+================================================================================
+EVIDENCE HASHING
+================================================================================
+
+Purpose: Verify firmware integrity through cryptographic hashing
+
+Process:
+   1. Read application binary from flash (0x10000, 256 KB)
+   2. Compute SHA256 hash of readback
+   3. Compute SHA256 hash of build artifact
+   4. Compare hashes
+   5. If match: Firmware integrity verified ✅
+   6. If mismatch: Firmware corrupted ❌
+
+Files:
+   - artifacts/evidence/app_readback.bin (256 KB binary)
+   - artifacts/evidence/app_readback.sha256 (hash file)
+   - Build artifact SHA256 (from build directory)
+
+================================================================================
+ERROR HANDLING POLICIES
+================================================================================
+
+Port Busy:
+   - Detect: Port already open in Serial Monitor/PuTTY
+   - Action: Prompt user to close port
+   - Message: "Close Serial Monitor and reply 'closed' to continue"
+   - Retry: Automatic after user confirmation
+
+Build Failure:
+   - Detect: Build command returns error
+   - Action: Execute fullclean, then retry build
+   - Retry: Up to 2 attempts
+   - Escalate: If still failing, report error
+
+Mount Failure:
+   - Detect: USB device not mounted
+   - Action: Advise user to format USB as FAT32
+   - Message: "Reinsert USB drive formatted as FAT32"
+   - Retry: After user reinserts drive
+
+Token Echo Timeout:
+   - Detect: No TOKEN echo received within 8 seconds
+   - Action: Prompt user to send token manually
+   - Message: "Send 'TOKEN:${nonce}' via UART console"
+   - Retry: After user sends token
+
+================================================================================
+LOG COLLECTION
+================================================================================
+
+Serial Logs (artifacts/logs/):
+   - com11_boot_and_app.log: Boot sequence and app startup
+   - host_mode.log: Host mode test output
+   - device_mode.log: Device mode test output
+
+Evidence Files (artifacts/evidence/):
+   - app_readback.bin: Binary readback from flash
+   - app_readback.sha256: SHA256 hash of readback
+   - usb_enumeration.json: USB device enumeration data
+
+Final Report (artifacts/docs/):
+   - BRIDGE_PROTOCOL_FINAL_RESPONSE_VPT_A4_2.json: Complete test report
+
+================================================================================
+VALIDATION CRITERIA
+================================================================================
+
+Build and Flash:
+   ✅ Build completes without errors
+   ✅ Flash completes without errors
+   ✅ Boot sequence starts
+
+Banner Verification:
+   ✅ Contains "vPT-A4.2"
+   ✅ Contains "TinyUSB"
+   ✅ Contains "ESP32-S3"
+   ✅ Contains "APP:"
+
+Nonce Challenge:
+   ✅ Firmware echoes TOKEN:${nonce}
+   ✅ Echo matches sent nonce
+   ✅ Response within 8 seconds
+
+Host Mode:
+   ✅ "USB MSC Host initialized" detected
+   ✅ "FATFS mount success: /mnt/usb" detected
+   ✅ "Copied copied_${nonce}.txt" detected
+   ✅ File exists on USB drive
+   ✅ LED blinks green
+
+Device Mode:
+   ✅ "TinyUSB Device initialized" detected
+   ✅ "MSC ready" detected
+   ✅ "configured VID" detected
+   ✅ USB device appears on PC
+   ✅ FAT filesystem accessible
+
+Evidence Hashing:
+   ✅ Readback SHA256 matches build artifact
+   ✅ Firmware integrity verified
+
+================================================================================
+ESTIMATED TIMELINE
+================================================================================
+
+Phase 1: Preflight Checks - 1 minute
+Phase 2: Nonce Challenge Setup - 1 minute
+Phase 3: Build and Flash - 5 minutes
+Phase 4: Host Mode Test - 3 minutes
+Phase 5: Device Mode Test - 3 minutes
+Phase 6: Evidence Collection - 2 minutes
+Phase 7: Deliverables - 1 minute
+
+Total Estimated Time: 15-20 minutes
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+To execute the Advanced Test Protocol v2.0:
+
+1. Confirm board is connected to COM11 and COM13
+2. Confirm USB flash drive is available (FAT32)
+3. Confirm Serial Monitor is closed
+4. Reply with: "EXECUTE_ADVANCED_PROTOCOL"
+
+The protocol will then proceed through all phases automatically with
+user prompts for interactive steps (button presses, USB connections).
+
+================================================================================
+

@@ -1,0 +1,36 @@
+# Partition Table Configuration
+# CONFIG_PARTITION_TABLE_CUSTOM is not set
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_FILENAME="partitions_singleapp.csv"
+
+# FATFS Configuration
+CONFIG_FATFS_VOLUME_COUNT=2
+CONFIG_FATFS_LFN_NONE=y
+# CONFIG_FATFS_LFN_HEAP is not set
+# CONFIG_FATFS_LFN_STACK is not set
+CONFIG_FATFS_SECTOR_4096=y
+CONFIG_FATFS_CODEPAGE_437=y
+CONFIG_FATFS_FS_LOCK=4
+CONFIG_FATFS_TIMEOUT_MS=10000
+CONFIG_FATFS_PER_FILE_CACHE=y
+# CONFIG_FATFS_USE_FASTSEEK is not set
+CONFIG_FATFS_USE_STRFUNC_NONE=y
+CONFIG_FATFS_VFS_FSTAT_BLKSIZE=0
+CONFIG_FATFS_IMMEDIATE_FSYNC=y
+# CONFIG_FATFS_USE_LABEL is not set
+CONFIG_FATFS_LINK_LOCK=y
+# CONFIG_FATFS_USE_DYN_BUFFERS is not set
+
+# ISSUES FOUND:
+# 1. CONFIG_PARTITION_TABLE_CUSTOM is NOT SET (should be y)
+#    - This means custom partition table is not being used
+#    - Need to enable: CONFIG_PARTITION_TABLE_CUSTOM=y
+#
+# 2. CONFIG_FATFS_USE_FASTSEEK is NOT SET (should be y per PT-A4)
+#    - This means fastseek optimization is disabled
+#    - Need to enable: CONFIG_FATFS_USE_FASTSEEK=y
+#
+# 3. LED is configured on GPIO6 (board_pins.h)
+#    - Michael's board has LED on GPIO38
+#    - Need to switch to WS2812 on GPIO38 or update GPIO mapping
+

@@ -1,0 +1,80 @@
+{
+  "preflight_check": {
+    "release_tag": "vPT-A4.2",
+    "protocol": "Advanced Test Protocol v2.0",
+    "timestamp": "2025-11-01T16:22:36Z",
+    "status": "✅ PASSED - ALL PORTS FREE"
+  },
+  "validation_policy": {
+    "halt_on_busy_port": true,
+    "must_fail_if_busy": true,
+    "require_user_ack": "closed",
+    "clock_tolerance_sec": 5
+  },
+  "port_checks": {
+    "com11_flash_log": {
+      "port": "COM11",
+      "purpose": "flash_log (build output, serial monitoring)",
+      "status": "✅ FREE",
+      "can_open": true,
+      "evidence_source": "real_com_log",
+      "timestamp": "2025-11-01T16:22:36Z"
+    },
+    "com13_otg": {
+      "port": "COM13",
+      "purpose": "otg (USB OTG port for device enumeration)",
+      "status": "✅ FREE",
+      "can_open": true,
+      "evidence_source": "real_com_log",
+      "timestamp": "2025-11-01T16:22:36Z"
+    }
+  },
+  "port_summary": {
+    "total_ports_checked": 2,
+    "ports_free": 2,
+    "ports_busy": 0,
+    "all_ports_free": true
+  },
+  "preflight_result": {
+    "policy": "halt_on_busy_port: true",
+    "triggered": false,
+    "message": "All required ports are FREE - ready to proceed",
+    "action": "PROCEED - Execute Advanced Test Protocol v2.0"
+  },
+  "execution_status": {
+    "preflight_passed": true,
+    "can_proceed_to_protocol": true,
+    "halt_execution": false,
+    "ready_to_start": true
+  },
+  "next_phase": {
+    "phase": "Phase 2: Nonce Challenge Setup",
+    "action": "Generate random 6-byte hex nonce",
+    "estimated_duration": "1 minute"
+  },
+  "evidence": {
+    "source": "real_com_log",
+    "log_tail": "PREFLIGHT STATUS: ✅ PASS - ALL PORTS FREE\nReady to execute Advanced Test Protocol v2.0",
+    "timestamp": "2025-11-01T16:22:36Z"
+  },
+  "protocol_phases": {
+    "phase_1_preflight": "✅ COMPLETE",
+    "phase_2_nonce_challenge": "⏳ READY TO START",
+    "phase_3_build_and_flash": "⏳ READY",
+    "phase_4_host_mode_test": "⏳ READY",
+    "phase_5_device_mode_test": "⏳ READY",
+    "phase_6_evidence_hashing": "⏳ READY",
+    "phase_7_deliverables": "⏳ READY"
+  },
+  "estimated_timeline": {
+    "phase_1_preflight": "1 minute (COMPLETE)",
+    "phase_2_nonce_challenge": "1 minute",
+    "phase_3_build_and_flash": "5 minutes",
+    "phase_4_host_mode_test": "3 minutes",
+    "phase_5_device_mode_test": "3 minutes",
+    "phase_6_evidence_hashing": "2 minutes",
+    "phase_7_deliverables": "1 minute",
+    "total_remaining": "15-20 minutes"
+  }
+}
+

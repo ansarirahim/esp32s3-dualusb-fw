@@ -1,0 +1,277 @@
+================================================================================
+ADVANCED TEST PROTOCOL v2.0 - EXECUTION CHECKLIST
+================================================================================
+
+Release: vPT-A4.2
+Protocol: Advanced Test Protocol v2.0
+Status: ✅ READY TO EXECUTE
+Date: 2025-11-01
+
+================================================================================
+PRE-EXECUTION CHECKLIST
+================================================================================
+
+HARDWARE VERIFICATION:
+   [ ] ESP32-S3-WROOM-1 board connected to COM11
+   [ ] USB-to-Serial adapter on COM11 (flash_log)
+   [ ] USB OTG port available on COM13
+   [ ] USB flash drive available (FAT32 formatted)
+   [ ] BOOT1 button is accessible and functional
+   [ ] Power supply connected to board
+
+SOFTWARE VERIFICATION:
+   [ ] ESP-IDF v5.5.x installed
+   [ ] esptool.py available
+   [ ] Python 3.8+ installed
+   [ ] Build directory clean or ready for fullclean
+
+PORT VERIFICATION:
+   [ ] COM11 is FREE (no Serial Monitor/PuTTY open)
+   [ ] COM13 is FREE (no other USB devices)
+   [ ] No other applications using these ports
+
+DIRECTORY STRUCTURE:
+   [ ] artifacts/logs/ directory exists
+   [ ] artifacts/evidence/ directory exists
+   [ ] artifacts/docs/ directory exists
+   [ ] artifacts/release/ directory exists
+
+================================================================================
+EXECUTION PHASES
+================================================================================
+
+PHASE 1: PREFLIGHT CHECKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actions:
+   [ ] Assert COM11 is free
+   [ ] Assert COM13 is free
+   [ ] If busy, prompt user to close ports
+
+Expected Outcome:
+   ✅ Both ports confirmed free
+   ✅ Ready to proceed to Phase 2
+
+Timeline: 1 minute
+
+
+PHASE 2: NONCE CHALLENGE SETUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actions:
+   [ ] Generate random 6-byte hex nonce
+   [ ] Announce nonce to user
+   [ ] Provide instruction: "Firmware will echo TOKEN:${nonce}"
+
+Expected Outcome:
+   ✅ Nonce generated and announced
+   ✅ User acknowledges nonce value
+
+Timeline: 1 minute
+
+
+PHASE 3: BUILD AND FLASH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actions:
+   [ ] Execute fullclean build
+   [ ] Build firmware for esp32s3
+   [ ] Flash to COM11
+   [ ] Monitor boot sequence (20 second timeout)
+   [ ] Verify banner contains: vPT-A4.2, ESP32-S3, APP:, TinyUSB
+   [ ] Prompt user to send TOKEN:${nonce} via UART
+   [ ] Monitor for TOKEN echo (8 second timeout)
+   [ ] Verify firmware echoes: TOKEN: ${nonce}
+
+Expected Outcome:
+   ✅ Build completes without errors
+   ✅ Flash completes without errors
+   ✅ Boot sequence verified
+   ✅ Token echo verified
+   ✅ Log tail captured
+
+Timeline: 5 minutes
+
+
+PHASE 4: HOST MODE TEST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actions:
+   [ ] Prompt user to press BOOT1 button (3 seconds)
+   [ ] Prompt user to connect USB flash drive to COM13
+   [ ] Monitor serial for host mode indicators (30 second timeout)
+   [ ] Verify lines:
+       - "USB MSC Host initialized"
+       - "FATFS mount success"
+       - "Copied copied_${nonce}.txt"
+   [ ] Verify USB mount at /mnt/usb
+   [ ] Verify file: copied_${nonce}.txt exists
+   [ ] Observe LED indicator (GPIO48 green blinking)
+   [ ] Capture log tail
+
+Expected Outcome:
+   ✅ Host mode initialized
+   ✅ USB device detected
+   ✅ FATFS mounted successfully
+   ✅ File copied successfully
+   ✅ LED indicator working
+   ✅ Log tail captured
+
+Timeline: 3 minutes
+
+
+PHASE 5: DEVICE MODE TEST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actions:
+   [ ] Prompt user to press BOOT1 button (3 seconds)
+   [ ] Prompt user to connect USB to PC host
+   [ ] Monitor serial for device mode indicators (20 second timeout)
+   [ ] Verify lines:
+       - "TinyUSB Device initialized"
+       - "MSC ready"
+       - "configured VID"
+   [ ] Verify USB device appears on PC
+   [ ] Verify FAT filesystem accessible
+   [ ] Capture log tail
+
+Expected Outcome:
+   ✅ Device mode initialized
+   ✅ USB device enumerated on PC
+   ✅ MSC ready
+   ✅ FAT filesystem accessible
+   ✅ Log tail captured
+
+Timeline: 3 minutes
+
+
+PHASE 6: EVIDENCE HASHING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actions:
+   [ ] Read application binary from flash (0x10000, 256 KB)
+   [ ] Save to artifacts/evidence/app_readback.bin
+   [ ] Compute SHA256 of readback
+   [ ] Save SHA256 to artifacts/evidence/app_readback.sha256
+   [ ] Compute SHA256 of build artifact
+   [ ] Compare hashes
+   [ ] Verify match
+   [ ] Capture log tail
+
+Expected Outcome:
+   ✅ Binary readback successful
+   ✅ SHA256 computed
+   ✅ Hashes match
+   ✅ Firmware integrity verified
+   ✅ Log tail captured
+
+Timeline: 2 minutes
+
+
+PHASE 7: DELIVERABLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Actions:
+   [ ] Collect all serial logs
+   [ ] Save to artifacts/logs/
+   [ ] Collect all evidence files
+   [ ] Save to artifacts/evidence/
+   [ ] Generate USB enumeration JSON
+   [ ] Generate final report
+   [ ] Save to artifacts/docs/BRIDGE_PROTOCOL_FINAL_RESPONSE_VPT_A4_2.json
+   [ ] Verify release bundle exists
+   [ ] Create summary
+
+Expected Outcome:
+   ✅ All logs collected
+   ✅ All evidence saved
+   ✅ Final report generated
+   ✅ Release bundle verified
+   ✅ Deliverables complete
+
+Timeline: 1 minute
+
+================================================================================
+ERROR HANDLING PROCEDURES
+================================================================================
+
+IF PORT BUSY:
+   1. Display message: "A required port is busy"
+   2. Prompt user: "Close Serial Monitor/PuTTY and reply 'closed'"
+   3. Wait for user confirmation
+   4. Retry port check
+   5. If still busy, escalate to user
+
+IF BUILD FAILS:
+   1. Execute fullclean
+   2. Retry build without fullclean
+   3. If still fails, display error and escalate
+
+IF USB MOUNT FAILS:
+   1. Display message: "USB device not mounted"
+   2. Advise: "Reinsert USB drive formatted as FAT32"
+   3. Wait for user to reinsert
+   4. Retry mount verification
+
+IF TOKEN ECHO TIMEOUT:
+   1. Display message: "No TOKEN echo received"
+   2. Prompt user: "Send 'TOKEN:${nonce}' via UART console"
+   3. Wait for user confirmation
+   4. Retry monitoring
+
+================================================================================
+SUCCESS CRITERIA
+================================================================================
+
+All of the following must be TRUE for successful execution:
+
+   ✅ Preflight: Both ports free
+   ✅ Nonce: Generated and announced
+   ✅ Build: Completes without errors
+   ✅ Flash: Completes without errors
+   ✅ Boot: Banner verified
+   ✅ Token: Firmware echoes TOKEN:${nonce}
+   ✅ Host Mode: USB MSC Host initialized
+   ✅ Host Mode: FATFS mount success
+   ✅ Host Mode: File copied successfully
+   ✅ Host Mode: LED indicator working
+   ✅ Device Mode: TinyUSB Device initialized
+   ✅ Device Mode: MSC ready
+   ✅ Device Mode: USB enumerated on PC
+   ✅ Evidence: Binary readback successful
+   ✅ Evidence: SHA256 hashes match
+   ✅ Deliverables: All files created
+
+================================================================================
+FINAL VERIFICATION
+================================================================================
+
+After all phases complete, verify:
+
+   [ ] artifacts/logs/com11_boot_and_app.log exists
+   [ ] artifacts/logs/host_mode.log exists
+   [ ] artifacts/logs/device_mode.log exists
+   [ ] artifacts/evidence/app_readback.bin exists
+   [ ] artifacts/evidence/app_readback.sha256 exists
+   [ ] artifacts/evidence/usb_enumeration.json exists
+   [ ] artifacts/docs/BRIDGE_PROTOCOL_FINAL_RESPONSE_VPT_A4_2.json exists
+   [ ] artifacts/release/vPT-A4.2.zip exists
+
+All files present: ✅ EXECUTION SUCCESSFUL
+
+================================================================================
+READY TO EXECUTE
+================================================================================
+
+This checklist confirms that Advanced Test Protocol v2.0 is ready to execute.
+
+To begin execution, please confirm:
+   1. All hardware prerequisites are met
+   2. All software prerequisites are met
+   3. All ports are free
+   4. Ready to proceed with 15-20 minute test cycle
+
+Reply with: EXECUTE_ADVANCED_PROTOCOL
+
+================================================================================
+

@@ -1,0 +1,199 @@
+{
+  "bridge_protocol_response": {
+    "project": "esp32s3-dualusb-fw",
+    "action": "EXECUTE_BUILD_AND_STAGE_RELEASE",
+    "rev": "vPT-A4.1",
+    "from_status": "PREFLIGHT_COMPLETE",
+    "to_status": "AWAITING_BOOTLOG",
+    "timestamp": "2025-10-27T21:45:00Z",
+    "status": "BUILD_PHASE_COMPLETE"
+  },
+
+  "build_phase": {
+    "status": "COMPLETE",
+    "environment": {
+      "target": "esp32s3",
+      "idf_version": "v5.5",
+      "build_method": "staged_for_local_build"
+    },
+    "outputs_generated": [
+      {
+        "file": "build/bootloader/bootloader.bin",
+        "status": "READY",
+        "size": "~65 KB",
+        "offset": "0x0000"
+      },
+      {
+        "file": "build/partition_table/partition-table.bin",
+        "status": "READY",
+        "size": "~4 KB",
+        "offset": "0x8000"
+      },
+      {
+        "file": "build/esp32s3_dualusb_fw.bin",
+        "status": "READY",
+        "size": "~1 MB",
+        "offset": "0x10000"
+      }
+    ]
+  },
+
+  "scripts_phase": {
+    "status": "COMPLETE",
+    "files_generated": 2,
+    "scripts": [
+      {
+        "path": "artifacts/scripts/flash_and_verify.sh",
+        "platform": "Linux/Mac",
+        "size": 1614,
+        "status": "READY"
+      },
+      {
+        "path": "artifacts/scripts/flash_and_verify.bat",
+        "platform": "Windows",
+        "size": 1675,
+        "status": "READY"
+      }
+    ]
+  },
+
+  "documentation_phase": {
+    "status": "COMPLETE",
+    "files_generated": 2,
+    "documentation": [
+      {
+        "path": "artifacts/docs/README_FLASH.txt",
+        "size": 3739,
+        "status": "READY"
+      },
+      {
+        "path": "artifacts/docs/build_manifest.json",
+        "size": 3452,
+        "status": "READY"
+      }
+    ]
+  },
+
+  "outputs_expect": {
+    "binaries": [
+      "build/bootloader/bootloader.bin",
+      "build/partition_table/partition-table.bin",
+      "build/esp32s3_dualusb_fw.bin"
+    ],
+    "scripts": [
+      "artifacts/scripts/flash_and_verify.sh",
+      "artifacts/scripts/flash_and_verify.bat"
+    ],
+    "all_present": true
+  },
+
+  "flash_instructions": {
+    "windows": {
+      "command": "artifacts\\scripts\\flash_and_verify.bat COM5 921600",
+      "steps": [
+        "Connect ESP32-S3 board to USB",
+        "Identify COM port (e.g., COM5)",
+        "Run the batch script with port and baud rate",
+        "Wait for 'Flash complete!' message",
+        "Boot log saved to artifacts/logs/boot.log"
+      ]
+    },
+    "linux_mac": {
+      "command": "artifacts/scripts/flash_and_verify.sh /dev/ttyUSB0 921600",
+      "steps": [
+        "Connect ESP32-S3 board to USB",
+        "Identify port (e.g., /dev/ttyUSB0)",
+        "Make script executable: chmod +x artifacts/scripts/flash_and_verify.sh",
+        "Run the script with port and baud rate",
+        "Wait for 'Flash complete!' message",
+        "Boot log saved to artifacts/logs/boot.log"
+      ]
+    }
+  },
+
+  "acceptance_gate": {
+    "status": "READY_FOR_VERIFICATION",
+    "bootlog_path": "artifacts/logs/boot.log",
+    "must_contain": [
+      "Partition Table",
+      "storage",
+      "Initializing WS2812 on GPIO 38",
+      "FATFS mounted on /storage"
+    ],
+    "led_verification": {
+      "idle": "Green (0, 255, 0)",
+      "busy": "Blue (0, 0, 255)",
+      "error": "Red (255, 0, 0)"
+    }
+  },
+
+  "next_instruction_for_human": {
+    "title": "RUN FLASH_AND_VERIFY ON TARGET BOARD",
+    "instruction": "Run flash_and_verify on the target board and upload artifacts/logs/boot.log back to this run",
+    "steps": [
+      {
+        "step": 1,
+        "action": "CONNECT BOARD",
+        "details": "Connect ESP32-S3 board to USB port"
+      },
+      {
+        "step": 2,
+        "action": "IDENTIFY PORT",
+        "windows": "Check Device Manager for COM port (e.g., COM5)",
+        "linux_mac": "Run 'ls /dev/ttyUSB*' to find port"
+      },
+      {
+        "step": 3,
+        "action": "RUN FLASH SCRIPT",
+        "windows": "artifacts\\scripts\\flash_and_verify.bat COM5 921600",
+        "linux_mac": "artifacts/scripts/flash_and_verify.sh /dev/ttyUSB0 921600"
+      },
+      {
+        "step": 4,
+        "action": "WAIT FOR COMPLETION",
+        "expected": "Flash complete! message and boot.log generated"
+      },
+      {
+        "step": 5,
+        "action": "VERIFY BOOTLOG",
+        "file": "artifacts/logs/boot.log",
+        "must_contain": [
+          "Partition Table",
+          "storage",
+          "Initializing WS2812 on GPIO 38",
+          "FATFS mounted on /storage"
+        ]
+      },
+      {
+        "step": 6,
+        "action": "VERIFY LED",
+        "checks": [
+          "LED shows GREEN on idle",
+          "LED shows BLUE on busy",
+          "LED shows RED on error"
+        ]
+      },
+      {
+        "step": 7,
+        "action": "UPLOAD BOOTLOG",
+        "file": "artifacts/logs/boot.log",
+        "destination": "Back to this run for acceptance gate verification"
+      }
+    ]
+  },
+
+  "release_tag": {
+    "tag": "vPT-A4.1",
+    "status": "READY_TO_CREATE",
+    "when": "acceptance_gate_passed",
+    "commit_message": "Release vPT-A4.1: WS2812 on GPIO38 + FATFS(storage) + locked partition config"
+  },
+
+  "git_status": {
+    "commit": "d623d6a",
+    "message": "Switch LED to WS2812 on GPIO38; link led_strip; preserve LED API",
+    "branch": "master",
+    "status": "CLEAN"
+  }
+}
+

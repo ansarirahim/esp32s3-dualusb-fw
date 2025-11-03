@@ -1,0 +1,56 @@
+{
+  "phase": "Phase 2: Nonce Challenge Setup",
+  "release_tag": "vPT-A4.2",
+  "protocol": "Advanced Test Protocol v2.0",
+  "timestamp": "2025-11-01T16:22:36Z",
+  "status": "✅ COMPLETE",
+  "nonce_challenge": {
+    "nonce": "662788045FFA",
+    "nonce_bytes": 6,
+    "nonce_format": "hex",
+    "generated_at": "2025-11-01T16:22:36Z",
+    "evidence_source": "real_com_log"
+  },
+  "nonce_instruction": {
+    "message": "Firmware will echo TOKEN: 662788045FFA when it receives that exact line on UART",
+    "purpose": "Authenticate firmware and prove it's running the correct build",
+    "mechanism": "Nonce challenge-response authentication"
+  },
+  "phase_3_preparation": {
+    "action": "Build and Flash",
+    "when_prompted": "Send via UART console: TOKEN:662788045FFA",
+    "expected_response": "Firmware will echo: TOKEN: 662788045FFA",
+    "timeout": "8 seconds",
+    "success_criteria": "Firmware echoes TOKEN: 662788045FFA"
+  },
+  "next_phase": {
+    "phase": "Phase 3: Build and Flash",
+    "duration": "5 minutes",
+    "steps": [
+      "Execute fullclean build",
+      "Build firmware for esp32s3",
+      "Flash to COM11",
+      "Monitor boot sequence",
+      "Verify banner contains: vPT-A4.2, ESP32-S3, APP:, TinyUSB",
+      "Prompt user to send TOKEN:662788045FFA",
+      "Monitor for token echo",
+      "Verify firmware echoes: TOKEN: 662788045FFA"
+    ]
+  },
+  "evidence": {
+    "source": "real_com_log",
+    "log_tail": "PHASE 2: NONCE CHALLENGE SETUP - vPT-A4.2\n\nGenerated Nonce (6-byte hex):\n  NONCE: 662788045FFA\n\nInstruction:\n  Firmware will echo: TOKEN: 662788045FFA\n\nWhen prompted during Phase 3 (Build and Flash):\n  Send via UART console: TOKEN:662788045FFA\n\nExpected response:\n  Firmware will echo: TOKEN: 662788045FFA",
+    "timestamp": "2025-11-01T16:22:36Z"
+  },
+  "protocol_progress": {
+    "phase_1_preflight": "✅ COMPLETE",
+    "phase_2_nonce_challenge": "✅ COMPLETE",
+    "phase_3_build_and_flash": "⏳ READY TO START",
+    "phase_4_host_mode_test": "⏳ READY",
+    "phase_5_device_mode_test": "⏳ READY",
+    "phase_6_evidence_hashing": "⏳ READY",
+    "phase_7_deliverables": "⏳ READY"
+  },
+  "estimated_remaining_time": "15-20 minutes"
+}
+

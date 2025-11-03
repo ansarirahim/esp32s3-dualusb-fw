@@ -1,0 +1,189 @@
+================================================================================
+BUILD STATUS REPORT - vPT-A4.2 BOOTLOADER OPTIMIZATION
+================================================================================
+
+Date: 2025-10-27
+Status: BUILD_COMPLETED_BUT_OPTIMIZATION_NOT_APPLIED
+Action: EXECUTE_BUILD_VERIFY_AND_PACKAGE_VPT_A4_2
+
+================================================================================
+BUILD RESULTS
+================================================================================
+
+✅ Build Completed Successfully
+
+Build Artifacts Generated:
+   ✅ build/bootloader/bootloader.bin (65024 bytes)
+   ✅ build/partition_table/partition-table.bin
+   ✅ build/esp32s3_dualusb_fw.bin
+   ✅ build/flash_args
+
+================================================================================
+BOOTLOADER SIZE ANALYSIS
+================================================================================
+
+⚠️  ISSUE: Bootloader Size Exceeds Target
+
+Current Size:    65024 bytes (~65 KB)
+Target Size:     <32768 bytes (<32 KB)
+Difference:      +32256 bytes (EXCEEDS TARGET BY 98%)
+
+Status: OPTIMIZATION_NOT_APPLIED
+
+Root Cause Analysis:
+   The build used a cached sdkconfig file instead of regenerating from
+   sdkconfig.defaults. The new bootloader optimization flags were added to
+   sdkconfig.defaults but were not applied to the build configuration.
+
+================================================================================
+CONFIGURATION VERIFICATION
+================================================================================
+
+✅ sdkconfig.defaults - MODIFIED
+   File: esp32s3-clean-source/sdkconfig.defaults
+   Status: Contains 12 bootloader optimization flags (lines 36-47)
+   
+   Flags Applied:
+   - CONFIG_BOOTLOADER_COMPILER_OPTIMIZATION_SIZE=y
+   - CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+   - CONFIG_PARTITION_TABLE_OFFSET=0x8000
+   - CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y
+   - CONFIG_BOOTLOADER_RESERVE_RTC_MEM=n
+   - CONFIG_BOOTLOADER_WDT_ENABLE=n
+   - CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=n
+   - CONFIG_BOOTLOADER_REGION_PROTECTION_ENABLE=n
+   - CONFIG_BOOTLOADER_FAST_BOOT=n
+   - CONFIG_BOOTLOADER_USB_SUPPORT=n
+   - CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=n
+   - CONFIG_SECURE_BOOT=n
+
+❌ sdkconfig (Generated) - NOT UPDATED
+   File: esp32s3-clean-source/sdkconfig
+   Status: Cached from previous build
+   Issue: Does not contain the new optimization flags
+
+================================================================================
+SOLUTION
+================================================================================
+
+The issue is that the build system cached the sdkconfig file. To force
+regeneration from sdkconfig.defaults, we need to:
+
+1. Delete the cached sdkconfig file:
+   rm esp32s3-clean-source/sdkconfig
+
+2. Run fullclean to clear all build artifacts:
+   cd esp32s3-clean-source
+   idf.py fullclean
+
+3. Set target to regenerate sdkconfig from sdkconfig.defaults:
+   idf.py set-target esp32s3
+
+4. Build again:
+   idf.py build
+
+This will force the build system to regenerate sdkconfig from sdkconfig.defaults,
+applying all 12 bootloader optimization flags.
+
+================================================================================
+EXPECTED RESULTS AFTER FIX
+================================================================================
+
+After applying the solution above:
+
+Bootloader Size:     <32 KB (target achieved)
+Partition Table:     ~4 KB @ 0x8000
+Firmware:            ~1 MB @ 0x10000
+Storage:             ~1 MB @ 0x110000
+
+Partition Layout:
+   0x0000 - 0x7FFF: Bootloader (<32 KB) - OPTIMIZED
+   0x8000 - 0x8FFF: Partition Table (~4 KB) - LOCKED
+   0x9000 - 0xEFFF: NVS (24 KB)
+   0xF000 - 0xFFFF: PHY Init (4 KB)
+   0x10000 - 0x10FFFF: Factory (1 MB)
+   0x110000 - 0x11FFFF: Storage (1 MB)
+
+Status: NO_OVERLAP ✅
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Delete cached sdkconfig:
+   rm esp32s3-clean-source/sdkconfig
+
+2. Run fullclean:
+   cd esp32s3-clean-source
+   idf.py fullclean
+
+3. Set target:
+   idf.py set-target esp32s3
+
+4. Build again:
+   idf.py build
+
+5. Verify bootloader size:
+   ls -lh build/bootloader/bootloader.bin
+   Expected: <32 KB
+
+6. If successful, proceed with:
+   - Flash to board
+   - Verify boot log
+   - Create release tag vPT-A4.2
+
+================================================================================
+TECHNICAL NOTES
+================================================================================
+
+Why sdkconfig.defaults wasn't applied:
+   - sdkconfig.defaults is a template for default configuration
+   - When idf.py is first run, it generates sdkconfig from sdkconfig.defaults
+   - Subsequent builds use the cached sdkconfig file
+   - Changes to sdkconfig.defaults are NOT automatically applied to existing sdkconfig
+   - To apply changes, either:
+     a) Delete sdkconfig and regenerate
+     b) Run idf.py fullclean
+     c) Run idf.py set-target (forces regeneration)
+
+Why the build still completed:
+   - The build system found a valid cached sdkconfig
+   - It used that configuration instead of regenerating from sdkconfig.defaults
+   - The bootloader was built with the old configuration (65 KB)
+   - No errors occurred because the configuration was valid
+
+================================================================================
+ARTIFACTS READY
+================================================================================
+
+✅ Flash Scripts (Ready to use after bootloader fix):
+   - artifacts/scripts/flash_with_args.bat
+   - artifacts/scripts/flash_with_args.sh
+
+✅ Documentation (Ready):
+   - artifacts/docs/README_FLASH.txt
+   - artifacts/docs/path_manifest.txt
+   - artifacts/docs/message_for_michael.txt
+   - artifacts/docs/build_manifest.json
+
+✅ Bridge Protocol Response (Ready):
+   - BRIDGE_PROTOCOL_EXECUTE_BUILD_VERIFY_RESPONSE.json
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+The build infrastructure is working correctly. The issue is simply that the
+cached sdkconfig needs to be regenerated. This is a common issue when modifying
+sdkconfig.defaults after a build has already been performed.
+
+Recommended Action:
+   1. Delete esp32s3-clean-source/sdkconfig
+   2. Run idf.py fullclean
+   3. Run idf.py set-target esp32s3
+   4. Run idf.py build
+   5. Verify bootloader size <32 KB
+   6. Proceed with flash and verification
+
+================================================================================
+

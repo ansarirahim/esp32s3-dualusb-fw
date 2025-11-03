@@ -1,0 +1,82 @@
+═══════════════════════════════════════════════════════════════════════════════
+SMART RESPONSE TO MICHAEL - COM PORT FEATURE
+═══════════════════════════════════════════════════════════════════════════════
+
+Hi Michael,
+
+Excellent! The build is working perfectly! ✅
+
+I just pushed an enhancement that gives you more control over the flashing process.
+You can now explicitly specify the serial port if needed (useful for advanced setups
+or when working with multiple devices).
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK START - NOTHING CHANGES
+═══════════════════════════════════════════════════════════════════════════════
+
+The scripts work exactly as before - just pull and use:
+
+  git pull origin master
+  build.bat flash
+
+Everything auto-detects automatically. ✅
+
+═══════════════════════════════════════════════════════════════════════════════
+ADVANCED FEATURE - OPTIONAL
+═══════════════════════════════════════════════════════════════════════════════
+
+If you ever need to specify the port explicitly (e.g., multiple devices):
+
+  # Find your COM port in Device Manager
+  build.bat flash COM3
+  
+  # Or build + flash together
+  build.bat full COM3
+
+═══════════════════════════════════════════════════════════════════════════════
+WHAT'S NEW
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ All build scripts now support optional port parameter
+✅ Documentation updated with advanced usage guide
+✅ Auto-detection still works as default
+✅ Backward compatible - no changes needed
+
+Latest commits:
+• 235bee8 - Feature: Add serial port parameter support for flash command
+• 2e32c09 - Docs: Add advanced serial port specification guide for multi-device setups
+
+═══════════════════════════════════════════════════════════════════════════════
+USAGE EXAMPLES
+═══════════════════════════════════════════════════════════════════════════════
+
+# Standard usage (auto-detect) - works as before
+build.bat build
+build.bat flash
+build.bat full
+
+# Advanced usage (explicit port) - optional
+build.bat flash COM3
+build.bat full COM3
+
+# Linux/Mac
+./build.sh flash /dev/ttyUSB0
+./build.sh full /dev/ttyUSB0
+
+═══════════════════════════════════════════════════════════════════════════════
+NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Pull latest: git pull origin master
+2. Flash as usual: build.bat flash
+3. Done! ✅
+
+No action needed - everything works automatically.
+
+Let me know if you have any questions!
+
+Best regards,
+Rahim
+
+═══════════════════════════════════════════════════════════════════════════════
+

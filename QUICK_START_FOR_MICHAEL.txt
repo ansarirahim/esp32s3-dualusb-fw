@@ -1,0 +1,100 @@
+═══════════════════════════════════════════════════════════════════════════════
+QUICK START - FOR MICHAEL
+═══════════════════════════════════════════════════════════════════════════════
+
+Latest firmware with FATFS partition fix is ready!
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 1: GET THE CODE
+═══════════════════════════════════════════════════════════════════════════════
+
+Option A: Clone from GitHub
+  git clone https://github.com/ansarirahim/esp32s3-dualusb-fw.git
+  cd esp32s3-dualusb-fw
+  git checkout clean-master
+
+Option B: Use encrypted archive
+  Extract: Multi_MCU_Infrastructure_Encrypted.zip
+  Password: 078692
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 2: FLASH THE FIRMWARE
+═══════════════════════════════════════════════════════════════════════════════
+
+Windows:
+  cd esp32s3-clean-source
+  flash_and_verify.bat COM3
+
+Linux/Mac:
+  cd esp32s3-clean-source
+  chmod +x flash_and_verify.sh
+  ./flash_and_verify.sh /dev/ttyUSB0
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 3: MONITOR SERIAL OUTPUT
+═══════════════════════════════════════════════════════════════════════════════
+
+Windows:
+  idf.py -p COM3 monitor
+
+Linux/Mac:
+  idf.py -p /dev/ttyUSB0 monitor
+
+Look for:
+  ✅ "FATFS mounted successfully at /storage"
+  ✅ "Created README.txt"
+  ✅ "storage" partition found
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 4: TEST USB DEVICE MODE
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Connect ESP32-S3 to computer via USB
+2. Should appear as mass storage device
+3. Should be able to read/write files
+4. Verify README.txt exists
+
+═══════════════════════════════════════════════════════════════════════════════
+WHAT'S FIXED
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ FATFS partition table: Configured correctly
+✅ Wear levelling: Enabled (CONFIG_WL_SECTOR_SIZE=4096)
+✅ Auto-format: First boot auto-formats partition
+✅ Mount label: Matches partition name ("storage")
+✅ Flash scripts: Automated for easy flashing
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+Error: "Failed to find FATFS partition"
+  → Run: idf.py partition-table-flash
+
+Error: "Failed to mount FATFS"
+  → Check: CONFIG_WL_SECTOR_SIZE=4096 in sdkconfig.defaults
+
+Error: "Mount failed, formatting..."
+  → Normal on first boot - wait for auto-format to complete
+
+═══════════════════════════════════════════════════════════════════════════════
+DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+For detailed information, see:
+  - esp32s3-clean-source/PARTITION_TABLE_FIX.md
+  - FATFS_PARTITION_FIX_SUMMARY.txt
+  - FINAL_STATUS_COMPLETE.txt
+
+═══════════════════════════════════════════════════════════════════════════════
+SUPPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+If you encounter any issues:
+  1. Check the troubleshooting section above
+  2. Review PARTITION_TABLE_FIX.md for detailed guide
+  3. Check serial monitor output for error messages
+  4. Contact Rahim (A.R. Ansari) for support
+
+═══════════════════════════════════════════════════════════════════════════════
+

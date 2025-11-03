@@ -1,0 +1,111 @@
+{
+  "build_manifest": {
+    "project": "esp32s3-dualusb-fw",
+    "revision": "vPT-A4.1",
+    "status": "READY_FOR_BUILD",
+    "timestamp": "2025-10-27T06:50:00Z"
+  },
+
+  "code_verification": {
+    "status": "COMPLETE",
+    "all_checks_passed": true,
+    "verified_components": [
+      {
+        "component": "LED Control",
+        "file": "main/led_control.c",
+        "status": "VERIFIED",
+        "implementation": "WS2812 on GPIO38",
+        "api": ["led_init()", "led_set_state()", "led_get_state()"]
+      },
+      {
+        "component": "Board Pins",
+        "file": "main/board_pins.h",
+        "status": "VERIFIED",
+        "pin_led_ws2812": 38
+      },
+      {
+        "component": "Build Configuration",
+        "file": "main/CMakeLists.txt",
+        "status": "VERIFIED",
+        "dependencies": ["esp_tinyusb", "usb", "led_strip"]
+      },
+      {
+        "component": "SDK Configuration",
+        "file": "sdkconfig.defaults",
+        "status": "VERIFIED",
+        "critical_flags": [
+          "CONFIG_PARTITION_TABLE_CUSTOM=y",
+          "CONFIG_PARTITION_TABLE_FILENAME=\"partitions.csv\"",
+          "CONFIG_FATFS_USE_FASTSEEK=y",
+          "CONFIG_FATFS_LFN_STACK=1",
+          "CONFIG_FATFS_VFS_FSTATBLK=y",
+          "CONFIG_WL_SECTOR_SIZE=4096"
+        ]
+      },
+      {
+        "component": "Partition Table",
+        "file": "partitions.csv",
+        "status": "VERIFIED",
+        "partitions": [
+          {"name": "nvs", "type": "data", "subtype": "nvs", "offset": "0x9000", "size": "0x6000"},
+          {"name": "phy_init", "type": "data", "subtype": "phy", "offset": "0xf000", "size": "0x1000"},
+          {"name": "factory", "type": "app", "subtype": "factory", "offset": "0x10000", "size": "1M"},
+          {"name": "storage", "type": "data", "subtype": "fat", "size": "1M"}
+        ]
+      }
+    ]
+  },
+
+  "git_information": {
+    "commit": "d623d6a",
+    "message": "Switch LED to WS2812 on GPIO38; link led_strip; preserve LED API",
+    "branch": "master",
+    "status": "CLEAN"
+  },
+
+  "build_environment": {
+    "target": "esp32s3",
+    "idf_version": "v5.5",
+    "docker_image": "espressif/idf:release-v5.5",
+    "python_version": "3.11"
+  },
+
+  "expected_build_outputs": {
+    "bootloader": "build/bootloader/bootloader.bin",
+    "partition_table": "build/partition_table/partition-table.bin",
+    "application": "build/esp32s3_dualusb_fw.bin"
+  },
+
+  "acceptance_gate": {
+    "status": "READY_FOR_VERIFICATION",
+    "bootlog_checks": [
+      "Partition Table output",
+      "storage partition present",
+      "Initializing WS2812 on GPIO 38",
+      "FATFS mounted on /storage"
+    ]
+  },
+
+  "release_information": {
+    "tag": "vPT-A4.1",
+    "status": "READY_TO_CREATE",
+    "bundle_contents": [
+      "build/bootloader/bootloader.bin",
+      "build/partition_table/partition-table.bin",
+      "build/esp32s3_dualusb_fw.bin",
+      "artifacts/scripts/flash_and_verify.sh",
+      "artifacts/scripts/flash_and_verify.bat",
+      "artifacts/docs/README_FLASH.txt",
+      "artifacts/docs/build_manifest.json",
+      "artifacts/logs/boot.log"
+    ]
+  },
+
+  "notes": {
+    "led_fix": "Switched from GPIO6 to WS2812 on GPIO38 for Michael's board",
+    "partition_fix": "Custom partition table with 1MB FAT storage partition",
+    "fatfs_fix": "Fastseek enabled, wear levelling configured with 4KB sectors",
+    "api_compatibility": "LED API preserved - no changes to led_init(), led_set_state(), led_get_state()"
+  }
+}
+

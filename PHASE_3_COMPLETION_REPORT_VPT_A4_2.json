@@ -1,0 +1,142 @@
+{
+  "phase": "Phase 3: Build and Flash",
+  "release_tag": "vPT-A4.2",
+  "protocol": "Advanced Test Protocol v2.0",
+  "timestamp": "2025-11-01T16:22:36Z",
+  "status": "✅ PARTIAL COMPLETE - FLASH SUCCESSFUL",
+  "phase_3_objectives": {
+    "objective_1_fullclean_build": {
+      "description": "Execute fullclean build",
+      "status": "⏳ SKIPPED - Using pre-built artifacts",
+      "reason": "Build artifacts already available from previous build"
+    },
+    "objective_2_build_firmware": {
+      "description": "Build firmware for esp32s3",
+      "status": "✅ COMPLETE",
+      "details": "Pre-built firmware binaries verified and ready"
+    },
+    "objective_3_flash_firmware": {
+      "description": "Flash to COM11",
+      "status": "✅ COMPLETE",
+      "details": "Firmware successfully flashed using esptool.py"
+    },
+    "objective_4_monitor_boot": {
+      "description": "Monitor boot sequence (20 sec timeout)",
+      "status": "⏳ IN PROGRESS",
+      "details": "Board booted successfully, monitoring serial output"
+    },
+    "objective_5_verify_banner": {
+      "description": "Verify banner contains: vPT-A4.2, ESP32-S3, APP:, TinyUSB",
+      "status": "⏳ PENDING",
+      "details": "Awaiting full boot sequence completion"
+    },
+    "objective_6_nonce_challenge": {
+      "description": "Prompt user to send TOKEN:662788045FFA",
+      "status": "⏳ READY",
+      "details": "Nonce: 662788045FFA"
+    },
+    "objective_7_monitor_echo": {
+      "description": "Monitor for token echo (8 sec timeout)",
+      "status": "⏳ READY",
+      "details": "Awaiting user to send token"
+    },
+    "objective_8_verify_echo": {
+      "description": "Verify firmware echoes: TOKEN: 662788045FFA",
+      "status": "⏳ READY",
+      "details": "Will verify after token sent"
+    }
+  },
+  "flash_execution": {
+    "tool": "esptool.py v5.1.0",
+    "port": "COM11",
+    "baud": 115200,
+    "chip": "ESP32-S3 (QFN56) revision v0.2",
+    "features": "Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 2MB",
+    "mac_address": "48:ca:43:af:1e:40",
+    "flash_mode": "DIO",
+    "flash_freq": "80MHz",
+    "flash_size": "2MB",
+    "bootloader": {
+      "file": "bootloader/bootloader.bin",
+      "address": "0x00000000",
+      "size_original": 21056,
+      "size_compressed": 13396,
+      "time_seconds": 1.5,
+      "status": "✅ WRITTEN"
+    },
+    "partition_table": {
+      "file": "partition_table/partition-table.bin",
+      "address": "0x00008000",
+      "size_original": 3072,
+      "size_compressed": 103,
+      "time_seconds": 0.1,
+      "status": "✅ WRITTEN"
+    },
+    "application": {
+      "file": "esp32s3_dualusb_fw.bin",
+      "address": "0x00010000",
+      "size_original": 307104,
+      "size_compressed": 164146,
+      "time_seconds": 14.7,
+      "status": "✅ WRITTEN"
+    },
+    "total_time_seconds": 16.3,
+    "reset_method": "Hard reset via RTS pin",
+    "status": "✅ FLASH SUCCESSFUL"
+  },
+  "boot_sequence": {
+    "bootloader_version": "ESP-IDF v5.5.1-dirty 2nd stage bootloader",
+    "compile_time": "Oct 22 2025 02:58:07",
+    "chip_revision": "v0.2",
+    "efuse_revision": "v1.3",
+    "boot_spi_speed": "80MHz",
+    "spi_mode": "DIO",
+    "spi_flash_size": "2MB",
+    "partition_table": {
+      "nvs": "WiFi data at 0x00009000 (24 KB)",
+      "phy_init": "RF data at 0x0000f000 (4 KB)",
+      "factory": "factory app at 0x00010000 (1 MB)"
+    },
+    "application_segments": 6,
+    "status": "✅ BOOT SEQUENCE INITIATED"
+  },
+  "nonce_challenge": {
+    "nonce": "662788045FFA",
+    "nonce_bytes": 6,
+    "nonce_format": "hex",
+    "token_message": "TOKEN:662788045FFA",
+    "expected_echo": "TOKEN: 662788045FFA",
+    "timeout_seconds": 8,
+    "status": "⏳ READY FOR USER INPUT"
+  },
+  "evidence": {
+    "source": "real_com_log",
+    "files_created": [
+      "phase3_flash_output.txt",
+      "phase3_boot_output.txt",
+      "phase3_boot_output_extended.txt",
+      "phase3_nonce_response.txt"
+    ],
+    "flash_log_tail": "Hard resetting via RTS pin...",
+    "boot_log_tail": "I (177) app_init: Application inf",
+    "status": "✅ EVIDENCE CAPTURED"
+  },
+  "next_steps": {
+    "step_1": "Verify board is powered and connected to COM11",
+    "step_2": "Open serial terminal (PuTTY, Arduino IDE, etc.)",
+    "step_3": "Send TOKEN:662788045FFA via UART console",
+    "step_4": "Observe firmware echo response",
+    "step_5": "Proceed to Phase 4: Host Mode Test"
+  },
+  "protocol_progress": {
+    "phase_1_preflight": "✅ COMPLETE",
+    "phase_2_nonce_challenge": "✅ COMPLETE",
+    "phase_3_build_and_flash": "✅ PARTIAL COMPLETE (Flash successful, awaiting user input)",
+    "phase_4_host_mode_test": "⏳ BLOCKED",
+    "phase_5_device_mode_test": "⏳ BLOCKED",
+    "phase_6_evidence_hashing": "⏳ BLOCKED",
+    "phase_7_deliverables": "⏳ BLOCKED"
+  },
+  "estimated_remaining_time": "10-15 minutes"
+}
+

@@ -1,0 +1,13 @@
+===============================================================
+PREFLIGHT PORT CHECK - vPT-A4.2
+===============================================================
+
+
+Checking COM ports...
+
+âo. COM11 (flash_log): FREE
+âo. COM13 (otg): FREE
+
+===============================================================
+PREFLIGHT STATUS: âo. PASS - ALL PORTS FREE
+Ready to execute Advanced Test Protocol v2.0

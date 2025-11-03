@@ -1,0 +1,76 @@
+MICHAEL - FINAL BUILD FIX
+========================
+
+The issue: Local component "components/esp_tinyusb" is conflicting with the build.
+
+SOLUTION - 3 SIMPLE STEPS:
+==========================
+
+STEP 1: DELETE the local component folder
+-----------------------------------------
+Windows (PowerShell):
+  rmdir -Recurse -Force components\esp_tinyusb
+
+Windows (Command Prompt):
+  rmdir /s /q components\esp_tinyusb
+
+Linux/WSL/macOS:
+  rm -rf components/esp_tinyusb
+
+
+STEP 2: Clean build and set target
+-----------------------------------
+Windows:
+  rmdir /s /q build
+  idf.py set-target esp32s3
+
+Linux/WSL/macOS:
+  rm -rf build
+  idf.py set-target esp32s3
+
+
+STEP 3: Build, Flash, Monitor
+------------------------------
+idf.py build
+idf.py flash
+idf.py monitor
+
+
+EXPECTED RESULT:
+================
+✓ Build completes successfully
+✓ Binary generated: esp32s3_dualusb_fw.bin (~307 KB)
+✓ Flashes to ESP32-S3
+✓ USB Device Mode works
+
+
+WHY THIS WORKS:
+===============
+- Deleting the local component removes the conflict
+- Build system uses the managed component (already downloaded)
+- All dependencies are properly resolved
+- No more "Failed to resolve component" error
+
+
+BUILD TIME:
+===========
+First build: 3-5 minutes
+Incremental: 30-60 seconds
+
+
+IF STILL FAILS:
+===============
+1. Verify components\esp_tinyusb is completely deleted
+2. Run: idf.py fullclean
+3. Run: idf.py set-target esp32s3
+4. Run: idf.py build
+
+
+CRITICAL:
+=========
+The local "components/esp_tinyusb" folder MUST be deleted!
+This is the root cause of the build failure.
+
+
+STATUS: ✓ READY TO BUILD
+

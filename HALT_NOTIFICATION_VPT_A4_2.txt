@@ -1,0 +1,181 @@
+================================================================================
+⛔ EXECUTION HALTED - PREFLIGHT CHECK FAILED
+================================================================================
+
+Release: vPT-A4.2
+Protocol: Advanced Test Protocol v2.0
+Timestamp: 2025-11-01T16:22:36Z
+Status: ❌ HALTED
+
+================================================================================
+HALT REASON
+================================================================================
+
+Policy: halt_on_busy_port: true
+Triggered: YES
+
+COM13 (otg) is BUSY - execution halted per validation policy.
+
+The Advanced Test Protocol v2.0 cannot proceed because COM13 is in use by
+another application. This is a critical safety check to prevent port conflicts
+and data corruption.
+
+================================================================================
+PORT STATUS
+================================================================================
+
+COM11 (flash_log):
+   Status: ✅ FREE
+   Purpose: Build output, serial monitoring
+   Can proceed: YES
+
+COM13 (otg):
+   Status: ❌ BUSY
+   Purpose: USB OTG port for device enumeration
+   Can proceed: NO
+   Reason: Port is in use by another application
+
+================================================================================
+REQUIRED ACTION
+================================================================================
+
+To proceed with Advanced Test Protocol v2.0, you MUST:
+
+1. IDENTIFY the application using COM13
+   - Check Task Manager
+   - Look for Serial Monitor, PuTTY, Arduino IDE, etc.
+
+2. CLOSE the application
+   - Close Serial Monitor / PuTTY / Arduino IDE
+   - Close any other serial port applications
+   - Close VSCode Serial Monitor extension if active
+
+3. VERIFY COM13 is free
+   - Unplug and replug USB device if necessary
+   - Check Device Manager to confirm port is available
+
+4. REPLY EXACTLY: closed
+   - This will trigger automatic preflight re-check
+   - If ports are free, protocol will proceed automatically
+
+================================================================================
+COMMON APPLICATIONS USING SERIAL PORTS
+================================================================================
+
+Check if any of these are running:
+   - Arduino IDE Serial Monitor
+   - PuTTY
+   - Tera Term
+   - HyperTerminal
+   - minicom
+   - screen
+   - VSCode Serial Monitor extension
+   - Custom Python/Node.js serial applications
+   - ESP-IDF Monitor
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If COM13 is still busy after closing applications:
+
+1. Check Task Manager:
+   - Press Ctrl+Shift+Esc
+   - Search for processes using COM13
+   - Force close if necessary
+
+2. Check Device Manager:
+   - Right-click Start menu → Device Manager
+   - Expand "Ports (COM & LPT)"
+   - Look for COM13
+   - If not visible, USB device may not be connected
+
+3. Unplug and replug USB device:
+   - Disconnect USB cable from computer
+   - Wait 5 seconds
+   - Reconnect USB cable
+   - Wait for device to enumerate
+
+4. Restart computer if necessary:
+   - Last resort if port remains stuck
+   - Restart Windows
+   - Reconnect USB device
+   - Verify COM13 is available
+
+================================================================================
+VALIDATION POLICY
+================================================================================
+
+The following validation policy is in effect:
+
+   halt_on_busy_port: true
+   ├─ If any required port is busy, STOP immediately
+   ├─ Do not proceed with protocol
+   └─ Require user acknowledgment before retry
+
+   must_fail_if_busy: true
+   ├─ Assert port free MUST fail if port is in use
+   ├─ No exceptions or workarounds
+   └─ Safety first
+
+   require_user_ack: "closed"
+   ├─ User must reply exactly: closed
+   ├─ Confirms ports have been closed
+   └─ Triggers automatic preflight re-check
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Close application using COM13
+2. Verify COM13 is free
+3. Reply exactly: closed
+
+The preflight check will automatically re-run and verify both ports are free.
+
+If both ports are free, Advanced Test Protocol v2.0 will proceed automatically.
+
+================================================================================
+EXECUTION TIMELINE
+================================================================================
+
+Current Status: ⛔ HALTED AT PREFLIGHT
+
+Timeline:
+   Phase 1: Preflight Checks ..................... ❌ FAILED
+   Phase 2: Nonce Challenge Setup ............... ⏳ BLOCKED
+   Phase 3: Build and Flash ..................... ⏳ BLOCKED
+   Phase 4: Host Mode Test ...................... ⏳ BLOCKED
+   Phase 5: Device Mode Test .................... ⏳ BLOCKED
+   Phase 6: Evidence Hashing .................... ⏳ BLOCKED
+   Phase 7: Deliverables ........................ ⏳ BLOCKED
+
+Estimated time to resume: 2-5 minutes (after closing application)
+
+================================================================================
+EVIDENCE
+================================================================================
+
+Source: real_com_log
+Timestamp: 2025-11-01T16:22:36Z
+
+Log Tail:
+───────────────────────────────────────────────────────────────────────────────
+PREFLIGHT STATUS: ❌ FAIL - PORTS BUSY
+
+REQUIRED ACTION:
+  1. Close Serial Monitor / PuTTY / Arduino IDE
+  2. Close any applications using COM11 or COM13
+  3. Reply exactly: closed
+───────────────────────────────────────────────────────────────────────────────
+
+================================================================================
+AWAITING USER ACTION
+================================================================================
+
+Please close the application using COM13 and reply exactly: closed
+
+The preflight check will automatically re-run and verify both ports are free.
+
+================================================================================
+

@@ -1,0 +1,7 @@
+
+==========================================
+ESP32-S3 Dual USB Firmware Build
+==========================================
+
+ERROR: ESP-IDF not found. Please install ESP-IDF v5.5.1 or later.
+See: https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/get-started/

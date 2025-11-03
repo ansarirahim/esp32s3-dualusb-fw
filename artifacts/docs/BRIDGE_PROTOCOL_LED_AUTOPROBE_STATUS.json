@@ -1,0 +1,162 @@
+{
+  "protocol": "Bridge Protocol - LED Autoprobe and 8MB Flash Configuration",
+  "release_tag": "vPT-A4.2",
+  "session_status": "IN_PROGRESS_HARDWARE_ISSUE",
+  "timestamp": "2025-11-01T04:45:00Z",
+  
+  "completed_phases": {
+    "phase_1_partition_table": {
+      "status": "✅ COMPLETE",
+      "description": "Created 8MB partition table with storage partition",
+      "file": "artifacts/partitions_8mb_factory_storage.csv",
+      "partitions": [
+        {"name": "nvs", "type": "data", "subtype": "nvs", "offset": "0x9000", "size": "24K"},
+        {"name": "phy_init", "type": "data", "subtype": "phy", "offset": "0xF000", "size": "4K"},
+        {"name": "factory", "type": "app", "subtype": "factory", "offset": "0x10000", "size": "2M"},
+        {"name": "storage", "type": "data", "subtype": "fat", "offset": "0x210000", "size": "4M"}
+      ]
+    },
+    
+    "phase_2_sdkconfig_patch": {
+      "status": "✅ COMPLETE",
+      "description": "Updated sdkconfig.defaults with 8MB flash and LED autoprobe configuration",
+      "file": "esp32s3-dualusb-fw/sdkconfig.defaults",
+      "key_settings": {
+        "target": "esp32s3",
+        "flash_size": "8MB",
+        "flash_mode": "DIO",
+        "partition_table": "partitions_8mb_factory_storage.csv",
+        "tinyusb_task_stack": 4096,
+        "tinyusb_task_priority": 5,
+        "msc_vendor": "MYCO",
+        "msc_product": "DualUSB MSC",
+        "msc_revision": "1.0",
+        "led_candidates": [6, 38]
+      }
+    },
+    
+    "phase_3_led_autoprobe_code": {
+      "status": "✅ COMPLETE",
+      "description": "Created LED autoprobe implementation with staggered blink pattern",
+      "files": [
+        "esp32s3-dualusb-fw/main/led_autoprobe.c",
+        "esp32s3-dualusb-fw/main/led_autoprobe.h"
+      ],
+      "implementation": {
+        "gpio_6": "Standard LED GPIO",
+        "gpio_38": "WS2812 addressable LED GPIO",
+        "pattern": "Staggered blink - GPIO 6 ON/GPIO 38 OFF, then alternate",
+        "cycles": 5,
+        "on_duration_ms": 500
+      }
+    },
+    
+    "phase_4_build": {
+      "status": "✅ COMPLETE",
+      "description": "Successfully built firmware with 8MB partition table and LED autoprobe",
+      "build_output": {
+        "bootloader_size": "0x35f0 bytes (13.8 KB)",
+        "bootloader_free": "0x4a10 bytes (58% free)",
+        "app_size": "0x47e30 bytes (287.8 KB)",
+        "app_free": "0x1b81d0 bytes (86% free)",
+        "partition_table": "✅ Correctly generated with storage partition at 0x210000"
+      },
+      "build_artifacts": {
+        "bootloader": "esp32s3-dualusb-fw/build/bootloader/bootloader.bin",
+        "partition_table": "esp32s3-dualusb-fw/build/partition_table/partition-table.bin",
+        "application": "esp32s3-dualusb-fw/build/esp32s3_dualusb_fw.bin"
+      }
+    },
+    
+    "phase_5_flash": {
+      "status": "❌ FAILED - HARDWARE ISSUE",
+      "description": "Flash operation failed due to device hardware issue",
+      "error": {
+        "code": "PermissionError(13)",
+        "message": "A device attached to the system is not functioning",
+        "port": "COM11",
+        "device": "USB-Enhanced-SERIAL CH343"
+      },
+      "root_cause": "Device has entered a non-functioning state - likely crashed or needs physical reset",
+      "attempted_commands": [
+        "esptool --chip esp32s3 --port COM11 --baud 921600 write_flash",
+        "esptool --chip esp32s3 --port COM11 --baud 115200 write_flash"
+      ]
+    }
+  },
+  
+  "device_status": {
+    "port": "COM11",
+    "device_name": "USB-Enhanced-SERIAL CH343",
+    "pnp_status": "OK (detected by system)",
+    "functional_status": "NOT_FUNCTIONING",
+    "error_details": "Device is detected but not responding to esptool commands"
+  },
+  
+  "required_actions": {
+    "immediate": [
+      "1. Physically disconnect the ESP32-S3 board from USB",
+      "2. Wait 5-10 seconds for device to fully power down",
+      "3. Reconnect the ESP32-S3 board to USB",
+      "4. Verify COM11 is detected again with: Get-PnpDevice -Class Ports",
+      "5. Retry flash command"
+    ],
+    "if_still_failing": [
+      "1. Try different USB port on computer",
+      "2. Try different USB cable",
+      "3. Check if device appears in Device Manager",
+      "4. Try to erase flash with: esptool --chip esp32s3 --port COM11 erase_flash",
+      "5. If erase fails, device may need bootloader recovery"
+    ]
+  },
+  
+  "next_steps_after_hardware_recovery": {
+    "step_1_flash": {
+      "command": "python -m esptool --chip esp32s3 --port COM11 --baud 115200 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 80m --flash_size 8MB 0x0 build/bootloader/bootloader.bin 0x8000 build/partition_table/partition-table.bin 0x10000 build/esp32s3_dualusb_fw.bin",
+      "expected_duration_seconds": 30,
+      "success_indicator": "Wrote 0x... bytes to address 0x10000 in 0.0s"
+    },
+    
+    "step_2_monitor": {
+      "command": "idf.py -p COM11 -b 115200 monitor",
+      "expected_output": [
+        "ESP32-S3 Dual USB FW boot - vPT-A4.2",
+        "SPI Flash Size : 8MB",
+        "Partition Table with storage partition at 0x210000",
+        "Starting LED autoprobe on GPIO 6 and 38",
+        "Cycle 1-5: GPIO alternating pattern",
+        "FATFS mounted at /storage",
+        "TinyUSB Device initialized"
+      ]
+    },
+    
+    "step_3_evidence_collection": {
+      "readback_flash": "Read 0x40000 bytes from 0x10000 to artifacts/evidence/app_readback.bin",
+      "hash_verification": "Compute SHA256 and compare with build artifact",
+      "log_capture": "Save serial monitor output to artifacts/logs/com11_boot_and_app.log"
+    },
+    
+    "step_4_final_report": {
+      "file": "artifacts/docs/FINAL_TEST_REPORT_VPT_A4_2_LED_FATFS.json",
+      "contents": "Complete test results with all evidence and hashes"
+    }
+  },
+  
+  "build_verification": {
+    "partition_table_correct": true,
+    "led_autoprobe_compiled": true,
+    "bootloader_size_ok": true,
+    "app_size_ok": true,
+    "all_binaries_ready": true,
+    "ready_for_flash": "YES - Once hardware is recovered"
+  },
+  
+  "summary": {
+    "overall_status": "READY FOR FLASH - AWAITING HARDWARE RECOVERY",
+    "completed_work": "All software preparation complete - 8MB partition table, LED autoprobe, full build successful",
+    "blocking_issue": "USB device (COM11) has entered non-functioning state",
+    "resolution": "Physical disconnect/reconnect of ESP32-S3 board required",
+    "estimated_time_to_recovery": "5-10 minutes (physical reset) + 30 seconds (flash) + 2 minutes (monitoring)"
+  }
+}
+

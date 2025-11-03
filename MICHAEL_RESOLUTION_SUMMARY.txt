@@ -1,0 +1,130 @@
+═══════════════════════════════════════════════════════════════════════════════
+MICHAEL'S FIRMWARE ISSUES - RESOLUTION SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+Hi Michael,
+
+I've analyzed the issues you reported and implemented the fixes. Here's what was
+resolved:
+
+═══════════════════════════════════════════════════════════════════════════════
+ISSUES IDENTIFIED & FIXED
+═══════════════════════════════════════════════════════════════════════════════
+
+1. ✅ FATFS Partition Error
+   Error: "Failed to find FATFS partition"
+   Root Cause: Missing partition table configuration
+   Fix: Added partitions.csv with proper FATFS storage partition
+   Commit: e6c7e57
+
+2. ✅ SPI Flash Size Mismatch
+   Error: "Detected size(16384k) larger than size in binary image header(2048k)"
+   Root Cause: Flash size not configured in sdkconfig
+   Fix: Added CONFIG_ESPTOOLPY_FLASHSIZE_16MB to sdkconfig.defaults
+   Commit: e6c7e57
+
+3. ✅ Serial Port Parameter Support
+   Enhancement: Added ability to specify COM port manually
+   Benefit: Useful for multi-device setups and troubleshooting
+   Commits: 235bee8, 2e32c09
+
+═══════════════════════════════════════════════════════════════════════════════
+WHAT WAS CHANGED
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ NEW FILE: partitions.csv
+   - Defines partition layout for ESP32-S3
+   - Allocates 1MB for FATFS storage
+   - Proper offsets for bootloader, app, and data
+
+✅ UPDATED: sdkconfig.defaults
+   - Added partition table configuration
+   - Added flash size configuration (16MB)
+   - Enables custom partition table support
+
+✅ UPDATED: build.ps1, build.bat, build.sh
+   - Added optional port parameter support
+   - Backward compatible (auto-detect still works)
+
+✅ UPDATED: QUICK_START.md, SETUP_GUIDE.md
+   - Added advanced port specification guide
+   - Improved troubleshooting documentation
+
+═══════════════════════════════════════════════════════════════════════════════
+LATEST COMMITS
+═══════════════════════════════════════════════════════════════════════════════
+
+e6c7e57 - Fix: Add partition table configuration for FATFS storage
+2e32c09 - Docs: Add advanced serial port specification guide for multi-device setups
+235bee8 - Feature: Add serial port parameter support for flash command
+8d66aa9 - Docs: Add improvements for pre-pull optimization, PowerShell fixes, and WSL2 fallback
+
+═══════════════════════════════════════════════════════════════════════════════
+NEXT STEPS FOR YOU
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Pull latest code:
+   git pull origin master
+
+2. Clean build (recommended):
+   build.bat clean
+   build.bat build
+
+3. Flash to device:
+   build.bat flash COM3
+   (Replace COM3 with your actual COM port)
+
+4. Test the firmware:
+   - Device should boot without FATFS errors
+   - LED indicators should work
+   - USB Device Mode should function
+   - USB Host Mode should function
+
+═══════════════════════════════════════════════════════════════════════════════
+BUILD ARTIFACTS
+═══════════════════════════════════════════════════════════════════════════════
+
+Location: c:\Users\Abdul\Documents\GitHub\Michael USB OTG\Firmware_Artifacts.zip
+
+Contents:
+  - esp32s3_dualusb_fw.bin (308 KB) - Main firmware binary
+  - bootloader.bin (21 KB) - Bootloader
+  - partition-table.bin (3 KB) - Partition table
+
+These are the latest build artifacts ready for flashing.
+
+═══════════════════════════════════════════════════════════════════════════════
+TECHNICAL DETAILS
+═══════════════════════════════════════════════════════════════════════════════
+
+Partition Table Layout:
+  - NVS: 0x9000 - 0xF000 (24 KB)
+  - PHY: 0xF000 - 0x10000 (4 KB)
+  - Factory App: 0x10000 - 0x110000 (1 MB)
+  - Storage (FATFS): 0x110000 - 0x210000 (1 MB)
+
+Flash Configuration:
+  - Total Flash: 16 MB
+  - Partition Table: Custom (partitions.csv)
+  - FATFS: Enabled with 1 MB allocation
+
+═══════════════════════════════════════════════════════════════════════════════
+SUPPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+If you encounter any issues:
+
+1. Check the QUICK_START.md for common issues
+2. Review SETUP_GUIDE.md for detailed troubleshooting
+3. Ensure you're using the latest code (git pull)
+4. Try a clean build (build.bat clean && build.bat build)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Let me know if you have any questions or need further assistance!
+
+Best regards,
+Rahim
+
+═══════════════════════════════════════════════════════════════════════════════
+

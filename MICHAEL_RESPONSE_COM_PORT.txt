@@ -1,0 +1,107 @@
+═══════════════════════════════════════════════════════════════════════════════
+RESPONSE TO MICHAEL - COM PORT ISSUE FIXED
+═══════════════════════════════════════════════════════════════════════════════
+
+Hi Michael,
+
+Great news! The build is working perfectly! ✅
+
+The flash issue is just that Docker can't auto-detect the COM port. I've just 
+pushed an update that lets you specify the port manually.
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK FIX - 3 STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. FIND YOUR COM PORT:
+   • Open Device Manager (Win+X → Device Manager)
+   • Look under "Ports (COM & LPT)"
+   • Find your ESP32-S3 (usually COM3, COM4, or COM5)
+   • Note the port number
+
+2. PULL THE LATEST CODE:
+   git pull origin master
+
+3. FLASH WITH PORT:
+   build.bat flash COM3
+   
+   (Replace COM3 with your actual port number)
+
+═══════════════════════════════════════════════════════════════════════════════
+FULL WORKFLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+# Build only (no port needed)
+build.bat build
+
+# Flash with port
+build.bat flash COM3
+
+# Build + Flash in one command
+build.bat full COM3
+
+═══════════════════════════════════════════════════════════════════════════════
+WHAT I UPDATED
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ build.ps1 - Now accepts port parameter
+✅ build.bat - Now accepts port parameter
+✅ build.sh - Now accepts port parameter (Linux/Mac)
+✅ QUICK_START.md - Added port specification guide
+✅ SETUP_GUIDE.md - Added detailed port finding instructions
+
+Latest commit: 235bee8
+Message: "Feature: Add serial port parameter support for flash command"
+
+═══════════════════════════════════════════════════════════════════════════════
+WINDOWS - FIND COM PORT
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Connect ESP32-S3 via USB
+2. Open Device Manager:
+   • Press Win+X
+   • Click "Device Manager"
+3. Expand "Ports (COM & LPT)"
+4. Look for "USB Serial Device" or similar
+5. Note the COM port (e.g., COM3)
+6. Use: build.bat flash COM3
+
+═══════════════════════════════════════════════════════════════════════════════
+LINUX/MAC - FIND PORT
+═══════════════════════════════════════════════════════════════════════════════
+
+# List all serial ports
+ls /dev/tty*
+
+# Usually /dev/ttyUSB0 or /dev/ttyACM0
+# Then use:
+./build.sh flash /dev/ttyUSB0
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+If you still get "No serial ports found":
+
+1. Check USB cable is connected
+2. Try different USB port on your computer
+3. Restart Docker Desktop
+4. Verify device appears in Device Manager
+5. Try: build.bat flash COM3 (with your actual port)
+
+═══════════════════════════════════════════════════════════════════════════════
+NEXT STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Pull latest code: git pull origin master
+2. Find your COM port in Device Manager
+3. Run: build.bat flash COM3 (replace COM3 with your port)
+4. Device should flash successfully!
+
+Let me know if you have any issues!
+
+Best regards,
+Rahim
+
+═══════════════════════════════════════════════════════════════════════════════
+

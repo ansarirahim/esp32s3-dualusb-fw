@@ -1,0 +1,149 @@
+================================================================================
+  ESP32-S3 DUAL USB FIRMWARE - vPT-A4.2 - QUICK START GUIDE
+================================================================================
+
+RELEASE STATUS: ✅ PRODUCTION READY
+USB MSC DRIVE: ✅ FULLY WORKING (4 MB, README.txt present)
+
+================================================================================
+WHAT YOU HAVE
+================================================================================
+
+Files in this delivery package:
+  1. bootloader.bin              (13.48 KB)  - Bootloader
+  2. partition-table.bin         (3 KB)      - Partition table
+  3. esp32s3_dualusb_fw.bin      (293.75 KB) - Application firmware
+  4. partitions_8mb_factory_storage.csv      - Partition layout reference
+  5. FLASHING_INSTRUCTIONS.md                - Detailed flashing guide
+  6. DELIVERY_SUMMARY_vPT-A4.2.json          - Complete release info
+
+================================================================================
+QUICK FLASH (Windows)
+================================================================================
+
+1. Connect ESP32-S3 board to USB
+2. Identify COM port (Device Manager → Ports)
+3. Run this command (replace COM11 with your port):
+
+   python -m esptool --chip esp32s3 --port COM11 --baud 921600 write_flash ^
+     0x0 bootloader.bin ^
+     0x8000 partition-table.bin ^
+     0x10000 esp32s3_dualusb_fw.bin
+
+4. Wait for "Hard resetting via RTS pin..." message
+5. Done! ✅
+
+================================================================================
+QUICK FLASH (Linux/Mac)
+================================================================================
+
+1. Connect ESP32-S3 board to USB
+2. Identify port: ls /dev/tty*
+3. Run this command (replace /dev/ttyUSB0 with your port):
+
+   python -m esptool --chip esp32s3 --port /dev/ttyUSB0 --baud 921600 write_flash \
+     0x0 bootloader.bin \
+     0x8000 partition-table.bin \
+     0x10000 esp32s3_dualusb_fw.bin
+
+4. Wait for "Hard resetting via RTS pin..." message
+5. Done! ✅
+
+================================================================================
+VERIFY IT WORKS
+================================================================================
+
+After flashing:
+
+1. Open serial monitor at 115200 baud
+   Expected output:
+   - "I (938) usb_device: MSC storage initialized successfully"
+   - "I (943) usb_device: USB Device (MSC) initialized"
+
+2. Connect board to computer
+   Expected result:
+   - USB drive appears (e.g., E:, F:, etc.)
+   - Capacity: 4 MB
+   - Contains: README.txt file
+
+3. Check Device Manager (Windows) or lsusb (Linux)
+   Expected:
+   - VID: 0x303A (MYCO)
+   - PID: 0x4010 (DualUSB MSC)
+
+================================================================================
+FEATURES
+================================================================================
+
+✅ USB Device Mode (MSC)
+   - 4 MB storage exposed as USB drive
+   - FATFS filesystem with wear levelling
+   - README.txt file included
+
+✅ USB Host Mode
+   - Can connect to USB storage devices
+   - MSC support implemented
+
+✅ Dual Mode
+   - Device and Host modes can be switched
+
+✅ Custom USB Descriptors
+   - Manufacturer: MYCO
+   - Product: DualUSB MSC
+   - VID: 0x303A, PID: 0x4010
+
+✅ LED Control
+   - GPIO 6 (locked, no autoprobe)
+   - Blinks during operation
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: "Failed to connect to ESP32-S3"
+Solution: Check USB cable, verify COM port, try different USB port
+
+Problem: "Drive appears but shows 0 bytes"
+Solution: This is FIXED in vPT-A4.2 - ensure all 3 binaries are flashed
+
+Problem: "Drive not appearing"
+Solution: Try on another computer (some systems block USB MSC)
+          Check serial monitor for errors at 115200 baud
+
+Problem: "esptool not found"
+Solution: Install: pip install esptool
+
+================================================================================
+HARDWARE SPECS
+================================================================================
+
+Board:        ESP32-S3-WROOM-1
+Flash:        8 MB
+PSRAM:        2 MB
+USB Ports:    2 (Device + Host)
+LED GPIO:     6
+Baud Rate:    115200 (serial monitor)
+Flash Baud:   921600 (flashing)
+
+================================================================================
+PARTITION LAYOUT
+================================================================================
+
+Offset    Size      Name          Type
+0x0000    13.8 KB   Bootloader    -
+0x8000    4 KB      Partition     Table
+0x10000   2 MB      Factory App   (Application)
+0x210000  4 MB      Storage       (FATFS - USB MSC)
+
+================================================================================
+SUPPORT
+================================================================================
+
+For detailed information, see:
+  - FLASHING_INSTRUCTIONS.md (step-by-step guide)
+  - DELIVERY_SUMMARY_vPT-A4.2.json (complete release info)
+
+For issues, check serial monitor output at 115200 baud for error messages.
+
+================================================================================
+

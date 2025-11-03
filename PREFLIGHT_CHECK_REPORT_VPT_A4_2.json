@@ -1,0 +1,92 @@
+{
+  "preflight_check": {
+    "release_tag": "vPT-A4.2",
+    "protocol": "Advanced Test Protocol v2.0",
+    "timestamp": "2025-11-01T16:22:36Z",
+    "status": "❌ FAILED - HALT_ON_BUSY_PORT TRIGGERED"
+  },
+  "validation_policy": {
+    "halt_on_busy_port": true,
+    "must_fail_if_busy": true,
+    "require_user_ack": "closed",
+    "clock_tolerance_sec": 5
+  },
+  "port_checks": {
+    "com11_flash_log": {
+      "port": "COM11",
+      "purpose": "flash_log (build output, serial monitoring)",
+      "status": "✅ FREE",
+      "can_open": true,
+      "evidence_source": "real_com_log"
+    },
+    "com13_otg": {
+      "port": "COM13",
+      "purpose": "otg (USB OTG port for device enumeration)",
+      "status": "❌ BUSY",
+      "can_open": false,
+      "evidence_source": "real_com_log",
+      "reason": "Port is in use by another application"
+    }
+  },
+  "port_summary": {
+    "total_ports_checked": 2,
+    "ports_free": 1,
+    "ports_busy": 1,
+    "all_ports_free": false
+  },
+  "halt_reason": {
+    "policy": "halt_on_busy_port: true",
+    "triggered": true,
+    "message": "COM13 (otg) is BUSY - execution halted per validation policy",
+    "action": "STOP - Do not proceed with Advanced Test Protocol"
+  },
+  "required_user_action": {
+    "step_1": "Identify application using COM13",
+    "step_2": "Close Serial Monitor / PuTTY / Arduino IDE / other serial application",
+    "step_3": "Verify COM13 is free",
+    "step_4": "Reply exactly: closed"
+  },
+  "common_applications_using_serial_ports": [
+    "Arduino IDE Serial Monitor",
+    "PuTTY",
+    "Tera Term",
+    "HyperTerminal",
+    "minicom",
+    "screen",
+    "VSCode Serial Monitor extension",
+    "Custom Python/Node.js serial applications"
+  ],
+  "troubleshooting": {
+    "if_port_still_busy": [
+      "1. Check Task Manager for running processes",
+      "2. Search for 'COM13' in running processes",
+      "3. Force close the application",
+      "4. Unplug and replug USB device",
+      "5. Restart computer if necessary"
+    ],
+    "if_port_not_visible": [
+      "1. Check Device Manager for COM ports",
+      "2. Verify USB cable is connected",
+      "3. Check USB device drivers are installed",
+      "4. Try different USB port on computer"
+    ]
+  },
+  "execution_status": {
+    "preflight_passed": false,
+    "can_proceed_to_protocol": false,
+    "halt_execution": true,
+    "awaiting_user_action": true
+  },
+  "next_steps": {
+    "step_1": "Close application using COM13",
+    "step_2": "Verify COM13 is free",
+    "step_3": "Reply exactly: closed",
+    "step_4": "Preflight check will re-run automatically"
+  },
+  "evidence": {
+    "source": "real_com_log",
+    "log_tail": "PREFLIGHT STATUS: ❌ FAIL - PORTS BUSY\n\nREQUIRED ACTION:\n  1. Close Serial Monitor / PuTTY / Arduino IDE\n  2. Close any applications using COM11 or COM13\n  3. Reply exactly: closed",
+    "timestamp": "2025-11-01T16:22:36Z"
+  }
+}
+

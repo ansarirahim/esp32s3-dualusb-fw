@@ -1,0 +1,194 @@
+{
+  "bridge_protocol_response": {
+    "project": "esp32s3-dualusb-fw",
+    "action": "FULL_BUILD_VERIFY_RELEASE",
+    "rev": "vPT-A4.1",
+    "from_status": "STABILIZING",
+    "to_status": "RELEASE_READY",
+    "timestamp": "2025-10-27T06:50:00Z",
+    "status": "PREFLIGHT_COMPLETE_BUILD_PENDING"
+  },
+
+  "preflight_checks": {
+    "status": "COMPLETE",
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "sdkconfig.defaults exists",
+        "status": "PASS",
+        "file": "esp32s3-clean-source/sdkconfig.defaults"
+      },
+      {
+        "check": "CONFIG_PARTITION_TABLE_CUSTOM=y",
+        "status": "PASS",
+        "line": 4
+      },
+      {
+        "check": "CONFIG_PARTITION_TABLE_FILENAME=\"partitions.csv\"",
+        "status": "PASS",
+        "line": 6
+      },
+      {
+        "check": "CONFIG_FATFS_USE_FASTSEEK=y",
+        "status": "PASS",
+        "line": 19
+      },
+      {
+        "check": "partitions.csv exists with storage partition",
+        "status": "PASS",
+        "file": "esp32s3-clean-source/partitions.csv",
+        "storage_partition": "PRESENT"
+      },
+      {
+        "check": "led_strip in CMakeLists.txt REQUIRES",
+        "status": "PASS",
+        "file": "esp32s3-clean-source/main/CMakeLists.txt",
+        "line": 9
+      },
+      {
+        "check": "WS2812 on GPIO38 in led_control.c",
+        "status": "PASS",
+        "file": "esp32s3-clean-source/main/led_control.c",
+        "log_message": "Initializing WS2812 on GPIO 38"
+      }
+    ]
+  },
+
+  "sanity_checks": {
+    "status": "COMPLETE",
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "storage partition in partitions.csv",
+        "status": "PASS",
+        "line": "storage,  data, fat,     ,        1M,"
+      },
+      {
+        "check": "WS2812 initialization log message",
+        "status": "PASS",
+        "message": "Initializing WS2812 on GPIO 38"
+      },
+      {
+        "check": "led_strip dependency linked",
+        "status": "PASS",
+        "requires": "esp_tinyusb usb led_strip"
+      }
+    ]
+  },
+
+  "build_environment": {
+    "status": "ISSUE_DETECTED",
+    "issue": "Local IDF installation not available",
+    "docker_status": "AVAILABLE",
+    "docker_version": "28.5.1",
+    "docker_issue": "Docker Desktop daemon connection issue",
+    "recommendation": "Build on local machine with IDF installed or use CI/CD pipeline"
+  },
+
+  "code_verification": {
+    "status": "COMPLETE",
+    "verified_files": [
+      {
+        "file": "main/led_control.c",
+        "status": "VERIFIED",
+        "changes": [
+          "WS2812 addressable LED on GPIO38",
+          "led_strip component integration",
+          "Color mapping: Idle=Green, Busy=Blue, Error=Red",
+          "API preserved: led_init(), led_set_state(), led_get_state()"
+        ]
+      },
+      {
+        "file": "main/board_pins.h",
+        "status": "VERIFIED",
+        "changes": [
+          "PIN_LED_WS2812 = 38"
+        ]
+      },
+      {
+        "file": "main/CMakeLists.txt",
+        "status": "VERIFIED",
+        "changes": [
+          "led_strip added to REQUIRES"
+        ]
+      },
+      {
+        "file": "sdkconfig.defaults",
+        "status": "VERIFIED",
+        "critical_flags": [
+          "CONFIG_PARTITION_TABLE_CUSTOM=y",
+          "CONFIG_PARTITION_TABLE_FILENAME=\"partitions.csv\"",
+          "CONFIG_FATFS_USE_FASTSEEK=y",
+          "CONFIG_FATFS_LFN_STACK=1",
+          "CONFIG_FATFS_VFS_FSTATBLK=y"
+        ]
+      },
+      {
+        "file": "partitions.csv",
+        "status": "VERIFIED",
+        "partitions": [
+          "nvs (0x9000, 0x6000)",
+          "phy_init (0xf000, 0x1000)",
+          "factory (0x10000, 1M)",
+          "storage (data, fat, 1M)"
+        ]
+      }
+    ]
+  },
+
+  "git_status": {
+    "status": "CLEAN",
+    "last_commit": "d623d6a",
+    "message": "Switch LED to WS2812 on GPIO38; link led_strip; preserve LED API",
+    "branch": "master"
+  },
+
+  "release_readiness": {
+    "status": "CODE_VERIFIED_BUILD_PENDING",
+    "code_quality": "READY",
+    "configuration": "LOCKED",
+    "dependencies": "RESOLVED",
+    "next_step": "Execute build on machine with IDF installed"
+  },
+
+  "build_instructions": {
+    "local_build": {
+      "steps": [
+        "cd esp32s3-clean-source",
+        "idf.py fullclean",
+        "idf.py set-target esp32s3",
+        "idf.py build"
+      ],
+      "expected_outputs": [
+        "build/bootloader/bootloader.bin",
+        "build/partition_table/partition-table.bin",
+        "build/esp32s3_dualusb_fw.bin"
+      ]
+    },
+    "docker_build": {
+      "steps": [
+        "cd esp32s3-clean-source",
+        "docker run --rm -v $(pwd):/workspace -w /workspace espressif/idf:release-v5.5 idf.py fullclean",
+        "docker run --rm -v $(pwd):/workspace -w /workspace espressif/idf:release-v5.5 idf.py set-target esp32s3",
+        "docker run --rm -v $(pwd):/workspace -w /workspace espressif/idf:release-v5.5 idf.py build"
+      ]
+    }
+  },
+
+  "acceptance_gate_ready": {
+    "status": "READY_FOR_VERIFICATION",
+    "must_contain_in_bootlog": [
+      "Partition Table",
+      "storage",
+      "Initializing WS2812 on GPIO 38",
+      "FATFS mounted on /storage"
+    ]
+  },
+
+  "release_tag": {
+    "tag": "vPT-A4.1",
+    "status": "READY_TO_CREATE",
+    "when": "Build completes and acceptance gate passes"
+  }
+}
+

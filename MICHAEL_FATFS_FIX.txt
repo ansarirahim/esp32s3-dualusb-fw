@@ -1,0 +1,176 @@
+═══════════════════════════════════════════════════════════════════════════════
+FATFS PARTITION MOUNT ERROR - ROOT CAUSE & FIX
+═══════════════════════════════════════════════════════════════════════════════
+
+Hi Michael,
+
+I've identified and fixed the FATFS partition mount error. Here's the technical
+analysis and solution:
+
+═══════════════════════════════════════════════════════════════════════════════
+ROOT CAUSE ANALYSIS
+═══════════════════════════════════════════════════════════════════════════════
+
+Error Message:
+  "Failed to find FATFS partition (type='data', subtype='fat', partition_label='storage')"
+
+Root Cause:
+  Missing wear levelling (WL) configuration in sdkconfig.defaults
+
+Technical Details:
+  1. Partition table (partitions.csv) was correct ✅
+     - Label: 'storage' ✅
+     - Type: 'data', SubType: 'fat' ✅
+     - Size: 1 MB ✅
+
+  2. Filesystem code (filesystem.c) was correct ✅
+     - Mount point: '/storage' ✅
+     - Partition label: 'storage' ✅
+     - Using esp_vfs_fat_spiflash_mount_rw_wl() ✅
+
+  3. Missing Configuration ❌
+     - CONFIG_WL_SECTOR_SIZE was not set
+     - Wear levelling layer couldn't initialize
+     - Partition couldn't be found/mounted
+
+═══════════════════════════════════════════════════════════════════════════════
+THE FIX
+═══════════════════════════════════════════════════════════════════════════════
+
+Added to sdkconfig.defaults:
+
+  # Wear Levelling Configuration
+  CONFIG_WL_SECTOR_SIZE=4096
+
+This enables the wear levelling layer which is required for:
+  - SPI flash wear levelling
+  - FATFS partition mounting
+  - Reliable flash storage operations
+
+═══════════════════════════════════════════════════════════════════════════════
+WHAT CHANGED
+═══════════════════════════════════════════════════════════════════════════════
+
+File: sdkconfig.defaults
+  - Added: CONFIG_WL_SECTOR_SIZE=4096
+  - Commit: 2992a7a
+  - Message: "Fix: Add wear levelling configuration for FATFS partition mount"
+
+═══════════════════════════════════════════════════════════════════════════════
+NEXT STEPS FOR YOU
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Pull latest code:
+   git pull origin master
+
+2. Clean build (IMPORTANT - configuration changed):
+   build.bat clean
+   build.bat build
+
+3. Flash to device:
+   build.bat flash COM3
+   (Replace COM3 with your actual COM port)
+
+4. Expected Result:
+   ✅ Device boots without FATFS errors
+   ✅ Log shows: "Initializing internal FATFS at /storage"
+   ✅ Log shows: "FATFS mounted successfully"
+   ✅ USB Device Mode works
+   ✅ USB Host Mode works
+
+═══════════════════════════════════════════════════════════════════════════════
+TECHNICAL EXPLANATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Wear Levelling (WL) Layer:
+  - Protects SPI flash from wear-out
+  - Distributes writes across flash sectors
+  - Required for reliable FATFS on SPI flash
+  - CONFIG_WL_SECTOR_SIZE=4096 means 4KB sectors
+
+Mount Process:
+  1. esp_vfs_fat_spiflash_mount_rw_wl() called
+  2. WL layer initializes with 4KB sectors
+  3. Searches for partition with label='storage'
+  4. Mounts FATFS at /storage
+  5. Ready for file operations
+
+═══════════════════════════════════════════════════════════════════════════════
+PARTITION TABLE VERIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Current partitions.csv:
+  nvs,      data, nvs,     0x9000,  0x6000,
+  phy_init, data, phy,     0xf000,  0x1000,
+  factory,  app,  factory, 0x10000, 1M,
+  storage,  data, fat,     ,        1M,
+
+Layout:
+  0x0000 - 0x8FFF: Bootloader (36 KB)
+  0x9000 - 0xEFFF: NVS (24 KB)
+  0xF000 - 0xFFFF: PHY (4 KB)
+  0x10000 - 0x10FFFF: Factory App (1 MB)
+  0x110000 - 0x20FFFF: Storage/FATFS (1 MB)
+  0x210000 - 0xFFFFFF: Free (14 MB)
+
+═══════════════════════════════════════════════════════════════════════════════
+CONFIGURATION SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+sdkconfig.defaults now includes:
+
+  # Partition Table Configuration
+  CONFIG_PARTITION_TABLE_CUSTOM=y
+  CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+  CONFIG_PARTITION_TABLE_FILENAME="partitions.csv"
+
+  # Flash Size Configuration
+  CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+  # FATFS Configuration
+  CONFIG_FATFS_LFN_STACK=1
+  CONFIG_FATFS_CODEPAGE_437=y
+  CONFIG_FATFS_FS_LOCK=4
+  CONFIG_FATFS_IMMEDIATE_FSYNC=y
+
+  # Wear Levelling Configuration ← NEW
+  CONFIG_WL_SECTOR_SIZE=4096
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+If you still see FATFS errors:
+
+1. Verify clean build:
+   build.bat clean
+   build.bat build
+
+2. Check partition table was flashed:
+   esptool.py read_flash 0x8000 0x100 partition_table.bin
+
+3. Verify partition label in output:
+   Should show: "storage" with type=data, subtype=fat
+
+4. Check boot log for:
+   "Initializing internal FATFS at /storage"
+   "FATFS mounted successfully"
+
+═══════════════════════════════════════════════════════════════════════════════
+LATEST COMMITS
+═══════════════════════════════════════════════════════════════════════════════
+
+2992a7a - Fix: Add wear levelling configuration for FATFS partition mount
+e6c7e57 - Fix: Add partition table configuration for FATFS storage
+2e32c09 - Docs: Add advanced serial port specification guide for multi-device setups
+235bee8 - Feature: Add serial port parameter support for flash command
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Let me know if the issue is resolved after the clean build and flash!
+
+Best regards,
+Rahim
+
+═══════════════════════════════════════════════════════════════════════════════
+

@@ -1,0 +1,15 @@
+diff --git a/main/board_pins.h b/main/board_pins.h
+index 39f0acc..0373704 100644
+--- a/main/board_pins.h
++++ b/main/board_pins.h
+@@ -54,8 +54,8 @@
+  * @brief LED control pin definitions
+  * @{
+  */
+-/** @brief Red LED pin for Device Mode status indication (GPIO6) */
+-#define PIN_LED_R         6
++/** @brief WS2812 LED pin for Device Mode status indication (GPIO38) */
++#define PIN_LED_WS2812    38
+ /** @} */
+ 
+ /** @defgroup boot_pins Boot and Mode Selection Pins

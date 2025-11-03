@@ -1,0 +1,241 @@
+================================================================================
+PHASE 3: BUILD AND FLASH - EXECUTION PLAN
+================================================================================
+
+Release: vPT-A4.2
+Protocol: Advanced Test Protocol v2.0
+Nonce: 662788045FFA
+Timestamp: 2025-11-01T16:22:36Z
+Duration: 5 minutes
+
+================================================================================
+PHASE 3 OBJECTIVES
+================================================================================
+
+1. Execute fullclean build
+2. Build firmware for esp32s3
+3. Flash to COM11
+4. Monitor boot sequence (20 second timeout)
+5. Verify banner contains: vPT-A4.2, ESP32-S3, APP:, TinyUSB
+6. Prompt user to send TOKEN:662788045FFA via UART
+7. Monitor for token echo (8 second timeout)
+8. Verify firmware echoes: TOKEN: 662788045FFA
+
+================================================================================
+STEP 1: FULLCLEAN BUILD
+================================================================================
+
+Command: idf.py fullclean
+Purpose: Remove all build artifacts and start fresh
+Expected: Build directory cleaned
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+STEP 2: BUILD FIRMWARE
+================================================================================
+
+Command: idf.py build
+Target: esp32s3
+Purpose: Compile firmware with all optimizations
+Expected: Build completes without errors
+
+Build artifacts:
+   - bootloader.bin (20.56 KB)
+   - partition-table.bin (3 KB)
+   - esp32s3_dualusb_fw.bin (299.91 KB)
+   - flash_args (auto-generated)
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+STEP 3: FLASH TO COM11
+================================================================================
+
+Command: idf.py flash
+Port: COM11
+Baud: 115200
+Purpose: Flash firmware to ESP32-S3 board
+Expected: Flash completes without errors
+
+Flash sequence:
+   1. Erase flash
+   2. Write bootloader
+   3. Write partition table
+   4. Write application
+   5. Verify checksums
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+STEP 4: MONITOR BOOT SEQUENCE
+================================================================================
+
+Port: COM11
+Baud: 115200
+Timeout: 20 seconds
+Filters: boot, app_start, TinyUSB, MSC, ERROR
+
+Expected output:
+   - Bootloader messages
+   - Application startup
+   - TinyUSB initialization
+   - MSC initialization
+   - Ready message
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+STEP 5: VERIFY BANNER
+================================================================================
+
+Expected banner contains:
+   ✅ vPT-A4.2
+   ✅ ESP32-S3
+   ✅ APP:
+   ✅ TinyUSB
+
+If banner not found:
+   - Check serial output
+   - Verify board is connected
+   - Check baud rate (115200)
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+STEP 6: NONCE CHALLENGE
+================================================================================
+
+Nonce: 662788045FFA
+
+User action:
+   1. Wait for prompt
+   2. Send via UART console: TOKEN:662788045FFA
+   3. Confirm sent
+
+Firmware action:
+   1. Receive TOKEN:662788045FFA
+   2. Parse nonce
+   3. Echo: TOKEN: 662788045FFA
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+STEP 7: MONITOR TOKEN ECHO
+================================================================================
+
+Port: COM11
+Timeout: 8 seconds
+Filters: TOKEN, APP, TinyUSB, MSC
+
+Expected output:
+   - TOKEN: 662788045FFA
+
+If timeout:
+   - Prompt user to send token again
+   - Retry monitoring
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+STEP 8: VERIFY TOKEN ECHO
+================================================================================
+
+Expected: TOKEN: 662788045FFA
+Actual: (to be captured)
+Match: (to be verified)
+
+Success criteria:
+   ✅ Firmware echoes TOKEN: 662788045FFA
+   ✅ Echo matches sent nonce
+   ✅ Response within 8 seconds
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+EVIDENCE COLLECTION
+================================================================================
+
+Evidence source: real_com_log
+Log tail: REQUIRED
+
+Capture:
+   - Build output
+   - Flash output
+   - Boot sequence
+   - Token echo
+
+Save to: artifacts/logs/com11_boot_and_app.log
+
+Status: ⏳ READY TO EXECUTE
+
+================================================================================
+ERROR HANDLING
+================================================================================
+
+If build fails:
+   1. Execute fullclean
+   2. Retry build without fullclean
+   3. If still fails, escalate
+
+If flash fails:
+   1. Check port is free
+   2. Check board is connected
+   3. Retry flash
+   4. If still fails, escalate
+
+If boot sequence fails:
+   1. Check serial output
+   2. Verify board is powered
+   3. Check baud rate
+   4. If still fails, escalate
+
+If token echo timeout:
+   1. Prompt user to send token
+   2. Retry monitoring
+   3. If still timeout, escalate
+
+================================================================================
+SUCCESS CRITERIA
+================================================================================
+
+All of the following must be TRUE:
+
+   ✅ Build completes without errors
+   ✅ Flash completes without errors
+   ✅ Boot sequence starts
+   ✅ Banner verified (vPT-A4.2, ESP32-S3, APP:, TinyUSB)
+   ✅ Firmware echoes TOKEN: 662788045FFA
+   ✅ Echo matches sent nonce
+   ✅ Response within 8 seconds
+   ✅ Log tail captured
+
+Status: ⏳ READY TO VERIFY
+
+================================================================================
+NEXT PHASE
+================================================================================
+
+After Phase 3 completes successfully:
+   → Phase 4: Host Mode Test (3 minutes)
+   → Phase 5: Device Mode Test (3 minutes)
+   → Phase 6: Evidence Hashing (2 minutes)
+   → Phase 7: Deliverables (1 minute)
+
+Total remaining: 9-10 minutes
+
+================================================================================
+READY TO EXECUTE PHASE 3
+================================================================================
+
+All prerequisites met:
+   ✅ Preflight checks passed
+   ✅ Nonce generated and announced
+   ✅ Build directory ready
+   ✅ COM11 free and ready
+   ✅ Board connected
+
+Ready to begin Phase 3: Build and Flash
+
+================================================================================
+

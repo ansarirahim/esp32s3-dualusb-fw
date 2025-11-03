@@ -1,0 +1,130 @@
+{
+  "release": {
+    "version": "vPT-A4.2",
+    "name": "USB MSC Device Mode - FULLY WORKING",
+    "date": "2025-11-01",
+    "status": "PRODUCTION READY",
+    "tested": true,
+    "test_results": {
+      "usb_drive_capacity": "4 MB",
+      "usb_drive_detected": true,
+      "readme_file_present": true,
+      "custom_vid_pid": "0x303A:0x4010",
+      "manufacturer": "MYCO",
+      "product": "DualUSB MSC",
+      "led_gpio": 6,
+      "boot_time_ms": 1040
+    }
+  },
+  "deliverables": {
+    "binaries": {
+      "bootloader": {
+        "file": "bootloader.bin",
+        "size_bytes": 13808,
+        "size_kb": 13.48,
+        "offset": "0x0",
+        "description": "ESP32-S3 bootloader"
+      },
+      "partition_table": {
+        "file": "partition-table.bin",
+        "size_bytes": 3072,
+        "size_kb": 3.0,
+        "offset": "0x8000",
+        "description": "Partition table for 8MB flash"
+      },
+      "application": {
+        "file": "esp32s3_dualusb_fw.bin",
+        "size_bytes": 300800,
+        "size_kb": 293.75,
+        "offset": "0x10000",
+        "description": "Main application firmware"
+      }
+    },
+    "configuration": {
+      "partition_table_csv": "partitions_8mb_factory_storage.csv",
+      "description": "Partition layout reference (4MB storage for USB MSC)"
+    },
+    "documentation": {
+      "flashing_instructions": "FLASHING_INSTRUCTIONS.md",
+      "description": "Step-by-step flashing guide for Windows/Linux/Mac"
+    }
+  },
+  "features": {
+    "usb_device_mode": {
+      "enabled": true,
+      "type": "Mass Storage Class (MSC)",
+      "storage": "4 MB SPI Flash",
+      "filesystem": "FATFS with Wear Levelling",
+      "status": "✅ WORKING"
+    },
+    "usb_host_mode": {
+      "enabled": true,
+      "type": "Mass Storage Class (MSC)",
+      "status": "✅ IMPLEMENTED"
+    },
+    "dual_mode": {
+      "enabled": true,
+      "description": "Device and Host modes can be switched",
+      "status": "✅ IMPLEMENTED"
+    },
+    "led_control": {
+      "gpio": 6,
+      "autoprobe": false,
+      "status": "✅ LOCKED TO GPIO 6"
+    },
+    "custom_usb_descriptors": {
+      "vid": "0x303A",
+      "pid": "0x4010",
+      "manufacturer": "MYCO",
+      "product": "DualUSB MSC",
+      "status": "✅ APPLIED"
+    }
+  },
+  "hardware": {
+    "board": "ESP32-S3-WROOM-1",
+    "flash_size": "8 MB",
+    "psram": "2 MB",
+    "usb_ports": 2,
+    "uart_port": "COM11 (configurable)"
+  },
+  "flashing_command": {
+    "windows": "python -m esptool --chip esp32s3 --port COM11 --baud 921600 write_flash 0x0 bootloader.bin 0x8000 partition-table.bin 0x10000 esp32s3_dualusb_fw.bin",
+    "linux_mac": "python -m esptool --chip esp32s3 --port /dev/ttyUSB0 --baud 921600 write_flash 0x0 bootloader.bin 0x8000 partition-table.bin 0x10000 esp32s3_dualusb_fw.bin"
+  },
+  "verification": {
+    "serial_monitor": {
+      "baud": 115200,
+      "expected_lines": [
+        "I (938) usb_device: MSC storage initialized successfully",
+        "I (943) usb_device: USB Device (MSC) initialized",
+        "I (980) app: ESP32-S3 Dual USB FW ready - Dual Mode (Device + Host)"
+      ]
+    },
+    "usb_drive": {
+      "capacity": "4 MB",
+      "files": ["README.txt"],
+      "readable": true,
+      "writable": true
+    }
+  },
+  "changes_from_previous": {
+    "vPT-A4.1_to_vPT-A4.2": [
+      "Fixed USB MSC storage initialization error",
+      "Increased TinyUSB MSC buffer size from 512 to 4096 bytes",
+      "Added wear-levelling handle support for USB MSC",
+      "Corrected TinyUSB API function call",
+      "USB drive now appears with correct 4MB capacity",
+      "README.txt file properly exposed through USB MSC"
+    ]
+  },
+  "notes": {
+    "important": [
+      "All three binaries (bootloader, partition table, app) must be flashed",
+      "Use 921600 baud rate for faster flashing",
+      "Some systems block USB MSC - test on another computer if needed",
+      "LED on GPIO 6 will blink during operation",
+      "Custom VID/PID (0x303A:0x4010) identifies device as MYCO DualUSB MSC"
+    ]
+  }
+}
+

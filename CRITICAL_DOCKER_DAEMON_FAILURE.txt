@@ -1,0 +1,177 @@
+================================================================================
+CRITICAL ISSUE: DOCKER DAEMON UNSTABLE - BUILD CANNOT PROCEED
+================================================================================
+
+Status: CRITICAL_BLOCKER
+Date: 2025-10-27
+Revision: vPT-A4.2
+
+================================================================================
+ISSUE SUMMARY
+================================================================================
+
+The Docker daemon is unstable and repeatedly fails to start. Multiple attempts
+to execute the build have failed with:
+
+   "Error response from daemon: Docker Desktop is unable to start"
+
+This prevents the build from completing, which is required to:
+1. Regenerate sdkconfig from sdkconfig.defaults
+2. Apply the 12 bootloader optimization flags
+3. Reduce bootloader size from ~65 KB to <32 KB
+4. Create the release bundle vPT-A4.2.zip
+
+================================================================================
+ATTEMPTS MADE
+================================================================================
+
+1. ✅ Deleted cached sdkconfig file
+   - Command: Remove-Item -Path sdkconfig -Force
+   - Status: SUCCESS
+
+2. ✅ Verified sdkconfig.defaults contains optimization flags
+   - File: esp32s3-clean-source/sdkconfig.defaults (lines 36-47)
+   - Status: All 12 flags present and ready
+
+3. ❌ Attempted build via build.bat clean
+   - Command: .\build.bat clean
+   - Status: FAILED - Docker daemon not running
+
+4. ❌ Attempted build via build.bat build
+   - Command: .\build.bat build
+   - Status: FAILED - Docker build failed with EOF error
+
+5. ❌ Attempted docker build directly
+   - Command: docker build -t esp32-build .
+   - Status: FAILED - EOF error
+
+6. ❌ Attempted docker-compose build
+   - Command: docker-compose build
+   - Status: FAILED - EOF error
+
+7. ❌ Attempted docker compose run
+   - Command: docker compose run --rm esp32 bash -c "idf.py build"
+   - Status: FAILED - Docker daemon unable to start
+
+8. ❌ Attempted docker run directly
+   - Command: docker run --rm -v "${PWD}:/project" espressif/idf:release-v5.5 bash -c "idf.py build"
+   - Status: FAILED - Docker daemon unable to start
+
+================================================================================
+DOCKER DAEMON STATUS
+================================================================================
+
+Docker Version: 28.5.1, build e180ab8
+Docker Compose: v2.40.0-desktop.1
+
+Status: UNSTABLE
+- Docker responds intermittently to commands
+- Docker daemon crashes or becomes unresponsive
+- Repeated "Docker Desktop is unable to start" errors
+- No clear pattern to failures
+
+Error Pattern:
+- Docker works briefly after restart
+- Fails after 1-2 commands
+- Requires manual intervention to recover
+- Not suitable for long-running builds
+
+================================================================================
+SDKCONFIG.DEFAULTS VERIFICATION
+================================================================================
+
+✅ All optimization flags are present in sdkconfig.defaults:
+
+CONFIG_BOOTLOADER_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y
+CONFIG_PARTITION_TABLE_OFFSET=0x8000
+CONFIG_BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP=y
+CONFIG_BOOTLOADER_RESERVE_RTC_MEM=n
+CONFIG_BOOTLOADER_WDT_ENABLE=n
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=n
+CONFIG_BOOTLOADER_REGION_PROTECTION_ENABLE=n
+CONFIG_BOOTLOADER_FAST_BOOT=n
+CONFIG_BOOTLOADER_USB_SUPPORT=n
+CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=n
+CONFIG_SECURE_BOOT=n
+
+These flags are ready to be applied once the build can be executed.
+
+================================================================================
+PREVIOUS BUILD STATUS
+================================================================================
+
+Terminal 44 Build (vPT-A4.1):
+   ✅ Build completed successfully
+   ✅ Bootloader: 65024 bytes (~65 KB)
+   ✅ Partition table: ~4 KB
+   ✅ Firmware: ~1 MB
+   ✅ Flash args: Generated
+
+Issue with Terminal 44 build:
+   ❌ Bootloader exceeds 32 KB target
+   ❌ Optimization flags not applied (sdkconfig was cached)
+
+Expected result after successful rebuild:
+   ✅ Bootloader: <32 KB (32768 bytes)
+   ✅ Partition table: ~4 KB @ 0x8000
+   ✅ Firmware: ~1 MB @ 0x10000
+   ✅ Storage: ~1 MB @ 0x110000
+   ✅ No overlap between bootloader and partition table
+
+================================================================================
+RECOMMENDED SOLUTIONS
+================================================================================
+
+Option 1: Restart Docker Desktop (Temporary Fix)
+   1. Close Docker Desktop completely
+   2. Wait 30 seconds
+   3. Restart Docker Desktop
+   4. Wait for daemon to fully start (60+ seconds)
+   5. Run build immediately: cd esp32s3-clean-source && .\build.bat build
+   6. Monitor build progress continuously
+   7. Do not interrupt or run other commands during build
+
+Option 2: Reinstall Docker Desktop (Permanent Fix)
+   1. Uninstall Docker Desktop completely
+   2. Restart computer
+   3. Reinstall Docker Desktop from https://www.docker.com/products/docker-desktop
+   4. Run build: cd esp32s3-clean-source && .\build.bat build
+
+Option 3: Use WSL2 Backend (Alternative)
+   1. Ensure WSL2 is installed
+   2. Configure Docker Desktop to use WSL2 backend
+   3. Run build: cd esp32s3-clean-source && .\build.bat build
+
+Option 4: Use Local ESP-IDF Installation (Advanced)
+   1. Install ESP-IDF v5.5 locally
+   2. Set IDF_PATH environment variable
+   3. Run: cd esp32s3-clean-source && idf.py build
+   4. This bypasses Docker entirely
+
+================================================================================
+CRITICAL PATH FORWARD
+================================================================================
+
+The build MUST complete successfully to:
+1. Regenerate sdkconfig from sdkconfig.defaults
+2. Apply the 12 bootloader optimization flags
+3. Reduce bootloader size to <32 KB
+4. Create release bundle vPT-A4.2.zip
+5. Deliver to Michael for testing
+
+Without a successful build, the vPT-A4.2 release cannot be completed.
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Resolve Docker daemon instability (see Recommended Solutions above)
+2. Execute build: cd esp32s3-clean-source && .\build.bat build
+3. Verify bootloader size <32 KB
+4. Create release bundle
+5. Update handoff message for Michael
+6. Generate final JSON response
+
+================================================================================
+
