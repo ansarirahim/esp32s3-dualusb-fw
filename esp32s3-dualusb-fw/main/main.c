@@ -40,6 +40,7 @@
 #include "esp_log.h"
 #include "led_control.h"
 #include "led_autoprobe.h"
+#include "led.h"
 #include "filesystem.h"
 #include "usb_device.h"
 #include "usb_host.h"
@@ -84,6 +85,13 @@ void app_main(void) {
     /* Initialize LED control */
     led_init();
     led_set_state(LED_STATE_IDLE);
+
+    /* Initialize new LED pattern module */
+    if (led_init(CONFIG_APP_LED_GPIO) != ESP_OK) {
+        ESP_LOGW(TAG, "Failed to initialize LED pattern module");
+    } else {
+        led_set_pattern(LED_PATTERN_DEVICE_HEARTBEAT);
+    }
 
     /* Initialize internal FATFS (non-blocking - continue even if fails) */
     if (!fs_init_internal()) {
