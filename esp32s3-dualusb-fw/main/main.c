@@ -14,6 +14,7 @@
 #include "led_control.h"
 #include "filesystem.h"
 #include "usb_device.h"
+#include "usb_host_automator.h"
 
 static const char *TAG = "app";
 
@@ -38,7 +39,12 @@ void app_main(void) {
         return;
     }
 
-    ESP_LOGI(TAG, "ESP32-S3 Dual USB FW ready - Device Mode (MSC)");
+    /* Initialize USB Host Automator */
+    if (usb_host_automator_init() != ESP_OK) {
+        ESP_LOGW(TAG, "Failed to initialize USB Host Automator");
+    }
+
+    ESP_LOGI(TAG, "ESP32-S3 Dual USB FW ready - Device Mode (MSC) + Host Automator");
 
     /* Keep app running */
     while (1) {

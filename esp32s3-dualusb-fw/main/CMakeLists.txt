@@ -4,5 +4,6 @@
     "usb_host.c"
     "filesystem.c"
     "led_control.c"
+    "usb_host_automator.c"
 INCLUDE_DIRS "."
 REQUIRES esp_tinyusb)
