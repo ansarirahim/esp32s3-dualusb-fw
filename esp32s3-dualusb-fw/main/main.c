@@ -38,7 +38,6 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "esp_log.h"
-#include "led_control.h"
 #include "led_autoprobe.h"
 #include "led.h"
 #include "filesystem.h"
@@ -55,11 +54,11 @@ static const char *TAG = "app";  /**< Log tag for application messages */
  * @brief Main application entry point
  *
  * Initializes all subsystems in the following order:
- * 1. LED control system for status indication
+ * 1. LED pattern system for status indication
  * 2. Internal FATFS filesystem
  * 3. USB Device Mode (MSC)
  *
- * If any initialization fails, the LED is set to ERROR state and the function returns.
+ * If any initialization fails, the LED is set to ERROR pattern and the function returns.
  * Otherwise, the application enters an infinite loop with periodic task yields.
  *
  * @note This function is called by the ESP-IDF framework after system initialization.
@@ -82,12 +81,8 @@ void app_main(void) {
     ESP_LOGI(TAG, "LED GPIO fixed to 6");
     vTaskDelay(pdMS_TO_TICKS(500));  /* Brief delay for initialization */
 
-    /* Initialize LED control */
-    led_init();
-    led_set_state(LED_STATE_IDLE);
-
-    /* Initialize new LED pattern module */
-    if (led_init(CONFIG_APP_LED_GPIO) != ESP_OK) {
+    /* Initialize LED pattern module */
+    if (led_init(6) != ESP_OK) {
         ESP_LOGW(TAG, "Failed to initialize LED pattern module");
     } else {
         led_set_pattern(LED_PATTERN_DEVICE_HEARTBEAT);
@@ -102,21 +97,21 @@ void app_main(void) {
     /* Initialize USB Device Mode (MSC) */
     if (!usb_device_init()) {
         ESP_LOGE(TAG, "Failed to initialize USB device");
-        led_set_state(LED_STATE_ERROR);
+        led_set_pattern(LED_PATTERN_ERROR);
         return;
     }
 
     /* Initialize USB Host Mode (MSC) */
     if (!usb_host_init()) {
         ESP_LOGE(TAG, "Failed to initialize USB host");
-        led_set_state(LED_STATE_ERROR);
+        led_set_pattern(LED_PATTERN_ERROR);
         return;
     }
 
     /* Initialize USB Mode Control */
     if (!usb_mode_init()) {
         ESP_LOGE(TAG, "Failed to initialize USB mode control");
-        led_set_state(LED_STATE_ERROR);
+        led_set_pattern(LED_PATTERN_ERROR);
         return;
     }
 

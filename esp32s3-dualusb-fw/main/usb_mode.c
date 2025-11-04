@@ -12,7 +12,7 @@
 #include "usb_mode.h"
 #include "usb_device.h"
 #include "usb_host.h"
-#include "led_control.h"
+#include "led.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"

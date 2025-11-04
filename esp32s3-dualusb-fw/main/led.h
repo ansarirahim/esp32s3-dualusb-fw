@@ -2,6 +2,7 @@
 #define LED_H
 
 #include <stdint.h>
+#include "esp_err.h"
 
 /**
  * @brief LED status patterns
@@ -38,6 +39,22 @@ led_pattern_t led_get_pattern(void);
  * @brief Deinitialize LED module
  */
 void led_deinit(void);
+
+/* ---- Backward-compatibility shim (old LED_STATE API) ---- */
+typedef enum {
+    LED_STATE_IDLE = 0,
+    LED_STATE_BUSY,
+    LED_STATE_ERROR,
+} led_state_t;
+
+static inline void led_set_state(led_state_t s) {
+    switch (s) {
+        case LED_STATE_BUSY:  led_set_pattern(LED_PATTERN_HOST_IDLE);  break;
+        case LED_STATE_ERROR: led_set_pattern(LED_PATTERN_ERROR); break;
+        case LED_STATE_IDLE:
+        default:              led_set_pattern(LED_PATTERN_DEVICE_HEARTBEAT);  break;
+    }
+}
 
 #endif // LED_H
 

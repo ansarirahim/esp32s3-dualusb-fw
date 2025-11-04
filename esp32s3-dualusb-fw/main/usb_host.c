@@ -22,7 +22,7 @@
  */
 
 #include "usb_host.h"
-#include "led_control.h"
+#include "led.h"
 #include "esp_log.h"
 #include "esp_err.h"
 #include "freertos/FreeRTOS.h"
