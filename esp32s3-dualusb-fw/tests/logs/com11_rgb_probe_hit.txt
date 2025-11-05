@@ -1,0 +1,9 @@
+[led_autoprobe] Initializing LED auto-probe system  
+[led_autoprobe] Starting auto-probe for WS2812 GPIO pin...  
+[led_autoprobe] Testing 2 candidate pins  
+[led_autoprobe] Testing WS2812 on GPIO 38...  
+[led_autoprobe] Testing WS2812 on GPIO 48...  
+[led_autoprobe] û WS2812 detected on GPIO 48  
+[led_autoprobe] Saving detected GPIO 48 to NVS  
+[led_autoprobe] Using saved RGB GPIO from NVS: 48  
+[main] Using RGB GPIO: 48  
