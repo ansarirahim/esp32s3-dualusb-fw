@@ -7,4 +7,5 @@ url: "https://github.com/ansarirahim/esp32s3-dualusb-fw"
 
 dependencies:
   espressif/esp_tinyusb: "^1.4.0"
+  espressif/led_strip: "^2.0.0"
 
