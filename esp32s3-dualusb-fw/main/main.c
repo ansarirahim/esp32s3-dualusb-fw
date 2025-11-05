@@ -40,7 +40,6 @@
 #include "esp_log.h"
 #include "led_control.h"
 #include "led_autoprobe.h"
-#include "app_mode.h"
 #include "filesystem.h"
 #include "usb_device.h"
 #include "usb_host.h"
@@ -75,17 +74,17 @@ static const char *TAG = "app";  /**< Log tag for application messages */
 void app_main(void) {
     ESP_LOGI(TAG, "ESP32-S3 Dual USB FW boot - vPT-A4.2");
 
-    /* Select application mode (DEVICE or HOST) based on BOOT1 (GPIO0) */
-    app_mode_t mode = app_mode_select();
-    ESP_LOGI(TAG, "Application mode: %s", (mode == APP_MODE_HOST) ? "HOST" : "DEVICE");
-
     /* Initialize USB descriptors (custom VID/PID and strings) */
     usb_descriptors_init();
 
-    /* Initialize LED autoprobe (disabled - using fixed GPIO 6) */
-    led_autoprobe_init();
-    ESP_LOGI(TAG, "LED GPIO fixed to 6");
-    vTaskDelay(pdMS_TO_TICKS(500));  /* Brief delay for initialization */
+    /* Initialize LED auto-probe system */
+    if (led_autoprobe_init() != ESP_OK) {
+        ESP_LOGW(TAG, "Failed to initialize LED auto-probe");
+    }
+
+    /* Resolve WS2812 GPIO pin (auto-detect or use saved value) */
+    int rgb_gpio = led_autoprobe_resolve_gpio();
+    ESP_LOGI(TAG, "Using RGB GPIO: %d", rgb_gpio);
 
     /* Initialize LED control */
     led_init();
