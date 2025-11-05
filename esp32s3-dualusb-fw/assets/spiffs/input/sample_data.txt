@@ -1,0 +1,21 @@
+Sample Data File
+================
+
+This is a sample data file that will be copied to the USB drive
+by the USB Host Automator workflow.
+
+Timestamp: 2025-11-04
+Device: ESP32-S3-WROOM-1
+Firmware: Dual USB Mode
+
+The automator workflow:
+1. Waits for USB stick insertion
+2. Formats the USB drive
+3. Sets the volume label to "MICHAEL"
+4. Copies all files from SPIFFS/input/ to the USB drive
+5. Syncs the filesystem
+6. Safely ejects the USB drive
+
+You can add more files to assets/spiffs/input/ and they will
+be automatically copied to any USB drive inserted into the device.
+

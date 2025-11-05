@@ -1,0 +1,2 @@
+ERROR: Dependency "espressif/esp_tinyusb" already exists for in manifest "C:/Users/Abdul/Documents/GitHub/Michael USB OTG/esp32s3-dualusb-fw/idf_component.yml"
+Executing action: add-dependency

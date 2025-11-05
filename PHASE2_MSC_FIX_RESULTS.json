@@ -1,0 +1,99 @@
+{
+  "task_id": "FIX_WEAR_LEVELLING_AND_MSC_INITIALIZATION",
+  "status": "COMPLETE",
+  "timestamp": "2025-11-05T21:15:00Z",
+  "summary": "Successfully fixed wear-levelling handle error and MSC buffer size issue. Firmware now initializes USB Device (MSC) without errors and is ready for Android OTG testing.",
+  
+  "changes_made": {
+    "files_modified": [
+      {
+        "file": "esp32s3-dualusb-fw/sdkconfig",
+        "change": "Increased CONFIG_TINYUSB_MSC_BUFSIZE from 512 to 4096 bytes",
+        "reason": "TinyUSB buffer size must match or exceed wear-levelling sector size (4096 bytes)",
+        "line": 2299
+      },
+      {
+        "file": "esp32s3-dualusb-fw/main/usb_device.c",
+        "change": "Set .fat_fs.base_path to NULL instead of MOUNT_POINT",
+        "reason": "App already owns and mounted the storage, MSC should not try to re-mount",
+        "line": 114
+      }
+    ],
+    "files_created": [],
+    "total_changes": 2
+  },
+
+  "build_results": {
+    "status": "SUCCESS",
+    "binary_size": "0x4d520 bytes (316,704 bytes)",
+    "binary_size_percent": "60% free space in app partition",
+    "compilation_time": "~30 seconds",
+    "errors": 0,
+    "warnings": 0
+  },
+
+  "flash_results": {
+    "status": "SUCCESS",
+    "device": "ESP32-S3 (QFN56) revision v0.2",
+    "port": "COM14",
+    "baud_rate": "460800",
+    "bootloader_size": "21056 bytes (13388 compressed)",
+    "app_size": "316704 bytes (173260 compressed)",
+    "partition_table_size": "3072 bytes (120 compressed)",
+    "total_time": "~4.5 seconds",
+    "verification": "All hashes verified"
+  },
+
+  "boot_verification": {
+    "status": "SUCCESS",
+    "key_logs": [
+      "I (322) fs: FATFS mounted successfully at /storage (wl=0)",
+      "I (330) usb_device: Using wear-levelling handle: 0",
+      "I (564) usb_device: TinyUSB driver installed",
+      "I (585) usb_device: MSC storage initialized on SPI flash",
+      "I (590) usb_device: USB Device (MSC) initialized",
+      "I (594) app: ESP32-S3 Dual USB FW ready - Device Mode (MSC)"
+    ],
+    "errors_found": 0,
+    "panics_found": 0,
+    "log_file": "tests/logs/com14_msc_final_fix.txt"
+  },
+
+  "acceptance_criteria": {
+    "wear_levelling_handle_captured": true,
+    "wear_levelling_handle_passed_to_msc": true,
+    "msc_buffer_size_sufficient": true,
+    "msc_initialization_successful": true,
+    "no_wear_levelling_errors": true,
+    "no_buffer_size_errors": true,
+    "firmware_boots_successfully": true,
+    "all_criteria_met": true
+  },
+
+  "technical_details": {
+    "root_cause_1": "TinyUSB MSC buffer size (512 bytes) was smaller than wear-levelling sector size (4096 bytes)",
+    "solution_1": "Increased CONFIG_TINYUSB_MSC_BUFSIZE to 4096 in sdkconfig",
+    "root_cause_2": "MSC driver tried to mount storage that was already mounted by app",
+    "solution_2": "Set base_path to NULL to prevent re-mounting when app owns storage",
+    "wear_levelling_handle": 0,
+    "mount_point_type": "TINYUSB_MSC_STORAGE_MOUNT_APP (app owns storage initially)"
+  },
+
+  "next_steps": [
+    "Connect ESP32-S3 to Android mobile via USB-C OTG cable",
+    "Verify Android detects USB mass storage device",
+    "Test file read/write operations on Android",
+    "Verify USB enumeration on Windows Device Manager",
+    "Proceed to Phase 3 (USB Host Mode testing) if Android testing successful"
+  ],
+
+  "blockers": [],
+  "notes": [
+    "Firmware is now ready for Android OTG testing",
+    "USB Device (MSC) initializes without errors",
+    "RGB LED auto-probe working (GPIO 38 from NVS)",
+    "FATFS mounted successfully with wear-levelling",
+    "All Phase 2 acceptance criteria met"
+  ]
+}
+

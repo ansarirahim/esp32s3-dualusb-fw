@@ -45,6 +45,7 @@
 #include "usb_device.h"
 #include "usb_host.h"
 #include "usb_mode.h"
+#include "usb_host_automator.h"
 
 /* External USB descriptors initialization function */
 extern void usb_descriptors_init(void);
@@ -117,10 +118,15 @@ void app_main(void) {
         return;
     }
 
+    /* Initialize USB Host Automator */
+    if (usb_host_automator_init() != ESP_OK) {
+        ESP_LOGW(TAG, "Failed to initialize USB Host Automator");
+    }
+
     /* Set to dual mode with automatic switching */
     usb_mode_set(USB_MODE_DUAL_AUTO);
 
-    ESP_LOGI(TAG, "ESP32-S3 Dual USB FW ready - Dual Mode (Device + Host)");
+    ESP_LOGI(TAG, "ESP32-S3 Dual USB FW ready - Dual Mode (Device + Host + Automator)");
 
     /* Keep app running */
     while (1) {

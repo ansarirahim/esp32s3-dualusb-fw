@@ -1,0 +1,12 @@
+
+FullName
+--------
+C:\Users\Abdul\Documents\GitHub\Michael USB OTG\esp32s3-dualusb-fw\docs\pr_bodies\PR1_led_pattern_engine.md
+C:\Users\Abdul\Documents\GitHub\Michael USB OTG\esp32s3-dualusb-fw\docs\pr_bodies\PR2_rgb_gpio38_optional.md
+C:\Users\Abdul\Documents\GitHub\Michael USB OTG\esp32s3-dualusb-fw\docs\pr_bodies\PR3_boot_longpress_role_toggle.md
+C:\Users\Abdul\Documents\GitHub\Michael USB OTG\esp32s3-dualusb-fw\docs\pr_bodies\PR4_led_runtime_cdc.md
+C:\Users\Abdul\Documents\GitHub\Michael USB OTG\esp32s3-dualusb-fw\docs\pr_bodies\PR5_usb_host_automator.md
+C:\Users\Abdul\Documents\GitHub\Michael USB OTG\esp32s3-dualusb-fw\docs\pr_bodies\PR6_rgb_autoprobe_universal.md
+C:\Users\Abdul\Documents\GitHub\Michael USB OTG\esp32s3-dualusb-fw\tests\logs\com14_build.txt
+C:\Users\Abdul\Documents\GitHub\Michael USB OTG\esp32s3-dualusb-fw\tests\logs\com14_erase.txt
+

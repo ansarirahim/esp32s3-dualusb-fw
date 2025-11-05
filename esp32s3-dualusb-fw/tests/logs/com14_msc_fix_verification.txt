@@ -1,0 +1,3869 @@
+--- Miniterm on COM14  115200,8,N,1 ---
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H ---
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (24) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (25) boot: compile time Nov  5 2025 20:04:21
+I (25) boot: Multicore bootloader
+I (25) boot: chip revision: v0.2
+I (28) boot: efuse block revision: v1.3
+I (31) boot.esp32s3: Boot SPI Speed : 80MHz
+I (35) boot.esp32s3: SPI Mode       : DIO
+I (39) boot.esp32s3: SPI Flash Size : 2MB
+I (43) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (50) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (76) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (82) boot: End of partition table
+I (86) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (103) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (105) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (139) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (141) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (157) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (163) boot: Loaded app from partition at offset 0x10000
+I (163) boot: Disabling RNG early entropy source...
+I (174) cpu_start: Multicore app
+I (183) cpu_start: Pro cpu start user code
+I (183) cpu_start: cpu freq: 160000000 Hz
+I (184) app_init: Application information:
+I (184) app_init: Project name:     esp32s3_dualusb_fw
+I (188) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (194) app_init: Compile time:     Nov  5 2025 20:00:59
+I (199) app_init: ELF file SHA256:  02d9423da...
+I (204) app_init: ESP-IDF:          f1a1df9b
+I (208) efuse_init: Min chip rev:     v0.0
+I (212) efuse_init: Max chip rev:     v0.99 
+I (216) efuse_init: Chip rev:         v0.2
+I (219) heap_init: Initializing. RAM available for dynamic allocation:
+I (226) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (231) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (236) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (241) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (247) spi_flash: detected chip: gd
+I (250) spi_flash: flash io: dio
+W (253) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (265) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (271) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (278) main_task: Started on CPU0
+I (297) main_task: Calling app_main()
+I (298) app: ESP32-S3 Dual USB FW boot
+I (298) led_autoprobe: Initializing LED auto-probe system
+I (306) led_autoprobe: LED auto-probe system initialized
+I (306) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (308) app: Using RGB GPIO: 38
+I (311) led: Initializing LED on GPIO 38
+I (315) led: LED initialized
+I (318) led: LED state changed to 0
+I (321) fs: Initializing internal FATFS at /storage
+I (327) fs: FATFS mounted successfully at /storage (wl=0)
+I (332) usb_device: Initializing USB Device (MSC)
+I (335) usb_device: Using wear-levelling handle: 0
+W (340) tusb_desc: No Device descriptor provided, using default.
+W (345) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (352) tusb_desc: No String descriptors provided, using default.
+I (358) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (526) TinyUSB: TinyUSB Driver installed on port 0
+I (530) usb_device: TinyUSB driver installed
+E (534) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (551) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (557) app: Failed to initialize USB device
+I (561) led: LED state changed to 2
+I (564) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b338  PS      : 0x00060333  A0      : 0x820125ea  A1      : 0x3fcec550  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00060520  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00000000  A8      : 0x00000000  A9      : 0x3fcec520  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060323  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b335:0x3fcec550 0x420125e7:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060733  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060333  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060323  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b393  PS      : 0x00060333  A0      : 0x82012679  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x3fcec594  A4      : 0x3fcec598  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00010001  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060323  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b390:0x3fcec540 0x42012676:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200ad83  PS      : 0x00060733  A0      : 0x8200b3fc  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000200  
+A6      : 0x3fc947bc  A7      : 0x0000cdcd  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x8037a51d  A13     : 0x00060723  
+A14     : 0x00060c23  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200ad80:0x3fcec540 0x4200b3f9:0x3fcec570 0x42012a2c:0x3fcec590 0x42012eb5:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200ad83  PS      : 0x00060733  A0      : 0x8200b3fc  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000200  
+A6      : 0x3fc947bc  A7      : 0x0000cdcd  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x8037a51d  A13     : 0x00060723  
+A14     : 0x00060c23  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200ad80:0x3fcec540 0x4200b3f9:0x3fcec570 0x42012a2c:0x3fcec590 0x42012eb5:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200ad83  PS      : 0x00060733  A0      : 0x8200b3fc  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000200  
+A6      : 0x3fc947bc  A7      : 0x0000cdcd  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x8037a51d  A13     : 0x00060723  
+A14     : 0x00060c23  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200ad80:0x3fcec540 0x4200b3f9:0x3fcec570 0x42012a2c:0x3fcec590 0x42012eb5:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200ad83  PS      : 0x00060333  A0      : 0x8200b3fc  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000200  
+A6      : 0x3fc947bc  A7      : 0x0000cdcd  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x8037a51d  A13     : 0x00060323  
+A14     : 0x00060823  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200ad80:0x3fcec540 0x4200b3f9:0x3fcec570 0x42012a2c:0x3fcec590 0x42012eb5:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200ad83  PS      : 0x00060733  A0      : 0x8200b3fc  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000200  
+A6      : 0x3fc947bc  A7      : 0x0000cdcd  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x8037a51d  A13     : 0x00060723  
+A14     : 0x00060c23  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200ad80:0x3fcec540 0x4200b3f9:0x3fcec570 0x42012a2c:0x3fcec590 0x42012eb5:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200ad83  PS      : 0x00060333  A0      : 0x8200b3fc  A1      : 0x3fcec540  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000200  
+A6      : 0x3fc947bc  A7      : 0x0000cdcd  A8      : 0x00000000  A9      : 0x3fcec510  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x8037a51d  A13     : 0x00060323  
+A14     : 0x00060823  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200ad80:0x3fcec540 0x4200b3f9:0x3fcec570 0x42012a2c:0x3fcec590 0x42012eb5:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b338  PS      : 0x00060733  A0      : 0x820125ea  A1      : 0x3fcec550  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00060920  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00000000  A8      : 0x00000000  A9      : 0x3fcec520  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x60080000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b335:0x3fcec550 0x420125e7:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b338  PS      : 0x00060333  A0      : 0x820125ea  A1      : 0x3fcec550  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00060520  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00000000  A8      : 0x00000000  A9      : 0x3fcec520  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060323  
+A14     : 0x60080000  A15     : 0x0000cdcd  SAR     : 0x00000008  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b335:0x3fcec550 0x420125e7:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b338  PS      : 0x00060733  A0      : 0x820125ea  A1      : 0x3fcec550  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00060920  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00000000  A8      : 0x00000000  A9      : 0x3fcec520  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b335:0x3fcec550 0x420125e7:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b338  PS      : 0x00060733  A0      : 0x820125ea  A1      : 0x3fcec550  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00060920  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00000000  A8      : 0x00000000  A9      : 0x3fcec520  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b335:0x3fcec550 0x420125e7:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b338  PS      : 0x00060733  A0      : 0x820125ea  A1      : 0x3fcec550  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00060920  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00000000  A8      : 0x00000000  A9      : 0x3fcec520  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b335:0x3fcec550 0x420125e7:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fcec610 0x4037a1b9:0x3fcec630
+
+
+
+
+ELF file SHA256: 02d9423da
+
+Rebooting...
+���ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379710
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF f1a1df9b 2nd stage bootloader
+I (29) boot: compile time Nov  5 2025 20:04:21
+I (29) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (32) boot: efuse block revision: v1.3
+I (36) boot.esp32s3: Boot SPI Speed : 80MHz
+I (40) boot.esp32s3: SPI Mode       : DIO
+I (43) boot.esp32s3: SPI Flash Size : 2MB
+I (47) boot: Enabling RNG early entropy source...
+I (52) boot: Partition Table:
+I (54) boot: ## Label            Usage          Type ST Offset   Length
+I (61) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (67) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (74) boot:  2 factory          factory app      00 00 00010000 000c0000
+I (80) boot:  3 storage          Unknown data     01 81 000d0000 00040000
+I (87) boot: End of partition table
+I (90) esp_image: segment 0: paddr=00010020 vaddr=3c030020 size=0e284h ( 57988) map
+I (108) esp_image: segment 1: paddr=0001e2ac vaddr=3fc92f00 size=01d6ch (  7532) load
+I (110) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=2ba64h (178788) map
+I (144) esp_image: segment 3: paddr=0004ba8c vaddr=3fc94c6c size=011cch (  4556) load
+I (145) esp_image: segment 4: paddr=0004cc60 vaddr=40374000 size=0ee30h ( 60976) load
+I (161) esp_image: segment 5: paddr=0005ba98 vaddr=50000000 size=00020h (    32) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (167) boot: Disabling RNG early entropy source...
+I (179) cpu_start: Multicore app
+I (188) cpu_start: Pro cpu start user code
+I (188) cpu_start: cpu freq: 160000000 Hz
+I (188) app_init: Application information:
+I (188) app_init: Project name:     esp32s3_dualusb_fw
+I (193) app_init: App version:      v0.1.0-m1-device-58-g11aa651-di
+I (199) app_init: Compile time:     Nov  5 2025 20:00:59
+I (204) app_init: ELF file SHA256:  02d9423da...
+I (208) app_init: ESP-IDF:          f1a1df9b
+I (212) efuse_init: Min chip rev:     v0.0
+I (216) efuse_init: Max chip rev:     v0.99 
+I (220) efuse_init: Chip rev:         v0.2
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96B80 len 00052B90 (330 KiB): RAM
+I (235) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (240) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (246) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: gd
+I (254) spi_flash: flash io: dio
+W (257) spi_flash: Detected size(8192k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (269) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (276) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (283) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (303) app: ESP32-S3 Dual USB FW boot
+I (303) led_autoprobe: Initializing LED auto-probe system
+I (311) led_autoprobe: LED auto-probe system initialized
+I (311) led_autoprobe: Using saved RGB GPIO from NVS: 38
+I (313) app: Using RGB GPIO: 38
+I (316) led: Initializing LED on GPIO 38
+I (320) led: LED initialized
+I (323) led: LED state changed to 0
+I (326) fs: Initializing internal FATFS at /storage
+I (332) fs: FATFS mounted successfully at /storage (wl=0)
+I (337) usb_device: Initializing USB Device (MSC)
+I (340) usb_device: Using wear-levelling handle: 0
+W (345) tusb_desc: No Device descriptor provided, using default.
+W (350) tusb_desc: No Full-speed configuration descriptor provided, using default.
+W (357) tusb_desc: No String descriptors provided, using default.
+I (363) tusb_desc: 
+┌─────────────────────────────────┐
+│  USB Device Descriptor Summary  │
+├───────────────────┬─────────────┤
+│bDeviceClass       │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceSubClass    │ 0           │
+├───────────────────┼─────────────┤
+│bDeviceProtocol    │ 0           │
+├───────────────────┼─────────────┤
+│bMaxPacketSize0    │ 64          │
+├───────────────────┼─────────────┤
+│idVendor           │ 0x303a      │
+├───────────────────┼─────────────┤
+│idProduct          │ 0x4002      │
+├───────────────────┼─────────────┤
+│bcdDevice          │ 0x100       │
+├───────────────────┼─────────────┤
+│iManufacturer      │ 0x1         │
+├───────────────────┼─────────────┤
+│iProduct           │ 0x2         │
+├───────────────────┼─────────────┤
+│iSerialNumber      │ 0x3         │
+├───────────────────┼─────────────┤
+│bNumConfigurations │ 0x1         │
+└───────────────────┴─────────────┘
+I (531) TinyUSB: TinyUSB Driver installed on port 0
+I (535) usb_device: TinyUSB driver installed
+E (539) tinyusb_msc_storage: tinyusb_msc_new_storage_spiflash(821): TinyUSB buffer size (512) must be at least the size of Wear Levelling sector size (4096), please reconfigure the project.
+E (556) usb_device: Failed to initialize MSC storage: ESP_ERR_NOT_SUPPORTED
+E (562) app: Failed to initialize USB device
+I (566) led: LED state changed to 2
+I (569) main_task: Returned from app_main()
+Guru Meditation Error: Core  0 panic'ed (LoadProhibited). Exception was unhandled.
+
+Core  0 register dump:
+PC      : 0x4200b338  PS      : 0x00060733  A0      : 0x820125ea  A1      : 0x3fcec550  
+A2      : 0x00000000  A3      : 0x00000000  A4      : 0x00060920  A5      : 0x3fcec5ec  
+A6      : 0x0000001f  A7      : 0x00000000  A8      : 0x00000000  A9      : 0x3fcec520  
+A10     : 0x00000001  A11     : 0xffffffff  A12     : 0x3fc98480  A13     : 0x00060723  
+A14     : 0x00000000  A15     : 0x0000cdcd  SAR     : 0x0000001f  EXCCAUSE: 0x0000001c  
+EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0x00000000  
+
+
+Backtrace: 0x4200b335:0x3fcec550 0x420125e7:0x3fcec570 0x42012f22:0x3fcec5c0 0x42014167:0x3fcec5e0 0x4200a71d:0x3fce^C

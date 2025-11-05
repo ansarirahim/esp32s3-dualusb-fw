@@ -1,0 +1,1 @@
+C:\Users\Abdul\AppData\Local\Programs\Python\Python311\python.exe: Error while finding module specification for 'idf_py.py' (ModuleNotFoundError: No module named 'idf_py'). Try using 'idf_py' instead of 'idf_py.py' as the module name.
