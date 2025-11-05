@@ -4,5 +4,6 @@
     "usb_host.c"
     "filesystem.c"
     "led_control.c"
+    "led_autoprobe.c"
 INCLUDE_DIRS "."
-REQUIRES esp_tinyusb)
+REQUIRES esp_tinyusb led_strip nvs_flash)

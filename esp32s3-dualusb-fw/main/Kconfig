@@ -1,0 +1,58 @@
+menu "ESP32-S3 Dual USB Firmware Configuration"
+
+    config RGB_WS2812_ENABLED
+        bool "Enable WS2812 RGB LED Support"
+        default y
+        help
+            Enable support for WS2812 addressable RGB LED.
+            When enabled, the firmware will auto-detect the GPIO pin on first boot.
+
+    config RGB_WS2812_GPIO_DEFAULT
+        int "Default WS2812 GPIO (fallback if auto-probe fails)"
+        range 0 48
+        default 38
+        depends on RGB_WS2812_ENABLED
+        help
+            Fallback GPIO pin used if no saved value exists in NVS and auto-probe is disabled or fails.
+            Common values: 38 (many ESP32-S3 boards), 48 (some variants).
+
+    config RGB_WS2812_AUTOPROBE
+        bool "Auto-probe WS2812 pin on first boot"
+        default y
+        depends on RGB_WS2812_ENABLED
+        help
+            Enable automatic detection of WS2812 RGB LED GPIO pin.
+            The system will test candidate pins and save the working pin to NVS.
+            On subsequent boots, the saved pin is used (no re-probing).
+
+    config RGB_WS2812_AUTOPROBE_CANDIDATES
+        string "Candidate pins for auto-probe (comma-separated)"
+        default "38,48"
+        depends on RGB_WS2812_AUTOPROBE
+        help
+            List of GPIO pins to test during auto-probe, in order of preference.
+            Format: comma-separated integers (e.g., "38,48" or "48,38").
+            The first working pin will be saved to NVS.
+
+    config RGB_WS2812_AUTOPROBE_TIMEOUT_MS
+        int "Auto-probe timeout per pin (milliseconds)"
+        range 100 1000
+        default 200
+        depends on RGB_WS2812_AUTOPROBE
+        help
+            Time to wait for LED response during auto-probe test.
+            Shorter timeout = faster boot, but may miss slow LEDs.
+            Longer timeout = more reliable detection, but slower boot.
+
+    config RGB_WS2812_FORCE_REPROBE
+        bool "Force re-probe on every boot (for debugging)"
+        default n
+        depends on RGB_WS2812_AUTOPROBE
+        help
+            If enabled, the system will re-probe all candidate pins on every boot,
+            ignoring any previously saved value in NVS.
+            Useful for debugging or testing different hardware variants.
+            WARNING: Disables NVS persistence - not recommended for production.
+
+endmenu
+

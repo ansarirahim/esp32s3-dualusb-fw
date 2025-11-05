@@ -18,8 +18,19 @@ typedef enum {
  * @brief Initialize LED control
  *
  * Sets up GPIO and timer/task for LED blinking patterns.
+ * Uses the GPIO pin detected by led_autoprobe_resolve_gpio().
  */
 void led_init(void);
+
+/**
+ * @brief Initialize LED control with specific GPIO pin
+ *
+ * Sets up GPIO and timer/task for LED blinking patterns.
+ * Allows specifying a custom GPIO pin instead of using auto-detected value.
+ *
+ * @param gpio_pin GPIO pin number for WS2812 RGB LED (or -1 to use auto-detected)
+ */
+void led_init_with_gpio(int gpio_pin);
 
 /**
  * @brief Set LED state
