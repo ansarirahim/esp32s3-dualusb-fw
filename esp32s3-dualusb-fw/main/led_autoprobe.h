@@ -29,12 +29,16 @@ extern "C" {
 esp_err_t led_autoprobe_init(void);
 
 /**
- * @brief Resolve WS2812 GPIO pin with auto-detection and NVS persistence
+ * @brief Resolve WS2812 GPIO pin with MAC address detection, NVS persistence, and fallback
  *
- * Attempts to determine the correct GPIO pin for WS2812 RGB LED using:
- * 1. Previously saved value in NVS (if available)
- * 2. Auto-probe of candidate pins (if enabled and no saved value)
- * 3. Fallback to CONFIG_RGB_WS2812_GPIO_DEFAULT
+ * Attempts to determine the correct GPIO pin for WS2812 RGB LED using a 4-step process:
+ * 1. MAC address-based detection (most reliable - maps chip MAC to GPIO)
+ * 2. Previously saved value in NVS (if available and MAC not matched)
+ * 3. Auto-probe of candidate pins (if enabled and no saved value)
+ * 4. Fallback to CONFIG_RGB_WS2812_GPIO_DEFAULT
+ *
+ * MAC address mapping allows automatic detection without unreliable GPIO probing.
+ * Add your board's MAC address to the mapping table in led_autoprobe.c.
  *
  * On successful detection, the pin is saved to NVS for future boots.
  *

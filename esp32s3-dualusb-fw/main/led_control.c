@@ -222,6 +222,92 @@ static void led_animation_task(void *arg) {
                 vTaskDelay(pdMS_TO_TICKS(1500));
                 break;
 
+            case LED_STATE_USB_PREPARE:
+                /* USB prepare: Cyan blink 300ms ON / 300ms OFF */
+                set_led_color(0, 255, 255);  // Cyan (GRB: G=255, R=0, B=255)
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(300));
+
+                set_led_color(0, 0, 0);  // Off
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(300));
+                break;
+
+            case LED_STATE_USB_COPY:
+                /* USB copy: Yellow blink 400ms ON / 400ms OFF */
+                set_led_color(255, 255, 0);  // Yellow (GRB: G=255, R=255, B=0)
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(400));
+
+                set_led_color(0, 0, 0);  // Off
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(400));
+                break;
+
+            case LED_STATE_USB_EJECT:
+                /* USB eject: Magenta blink 250ms ON / 250ms OFF */
+                set_led_color(255, 0, 255);  // Magenta (GRB: G=0, R=255, B=255)
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(250));
+
+                set_led_color(0, 0, 0);  // Off
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(250));
+                break;
+
+            case LED_STATE_USB_SUCCESS:
+                /* USB success: Green solid 2s */
+                set_led_color(0, 255, 0);  // Green
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(2000));
+                break;
+
+            case LED_STATE_USB_MOUNT_ERROR:
+                /* USB mount error: Red fast blink 150ms ON / 150ms OFF */
+                set_led_color(255, 0, 0);  // Red
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(150));
+
+                set_led_color(0, 0, 0);  // Off
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(150));
+                break;
+
+            case LED_STATE_USB_FORMAT_ERROR:
+                /* USB format error: Red+Blue alternate 200ms each */
+                set_led_color(255, 0, 0);  // Red
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(200));
+
+                set_led_color(0, 0, 255);  // Blue
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(200));
+                break;
+
+            case LED_STATE_USB_COPY_ERROR:
+                /* USB copy error: Red+Yellow alternate 200ms each */
+                set_led_color(255, 0, 0);  // Red
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(200));
+
+                set_led_color(255, 255, 0);  // Yellow
+                rmt_transmit(g_led_chan, g_led_encoder, g_led_data, LED_STRIP_LED_COUNT * 3, &tx_config);
+                rmt_tx_wait_all_done(g_led_chan, portMAX_DELAY);
+                vTaskDelay(pdMS_TO_TICKS(200));
+                break;
+
             default:
                 vTaskDelay(pdMS_TO_TICKS(100));
                 break;

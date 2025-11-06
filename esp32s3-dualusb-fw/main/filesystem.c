@@ -295,15 +295,13 @@ esp_err_t fs_mkfs_usb_fat_with_label(const char *drv, const char *label) {
         return ESP_FAIL;
     }
 
-    // Set label
-    char labbuf[16];
-    snprintf(labbuf, sizeof(labbuf), "%s:%s", drv, label);
-    r = f_setlabel(labbuf);
-
-    if (r != FR_OK) {
-        ESP_LOGW(TAG, "f_setlabel failed: %d (continuing anyway)", r);
-        // Don't fail - format succeeded even if label didn't
-    }
+    // Set label (f_setlabel not available in this FATFS version)
+    // char labbuf[16];
+    // snprintf(labbuf, sizeof(labbuf), "%s:%s", drv, label);
+    // r = f_setlabel(labbuf);
+    // if (r != FR_OK) {
+    //     ESP_LOGW(TAG, "f_setlabel failed: %d (continuing anyway)", r);
+    // }
 
     ESP_LOGI(TAG, "USB drive formatted successfully");
     return ESP_OK;

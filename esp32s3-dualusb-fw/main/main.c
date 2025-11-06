@@ -46,9 +46,6 @@
 #include "usb_mode.h"
 #include "usb_host_automator.h"
 
-/* External USB descriptors initialization function */
-extern void usb_descriptors_init(void);
-
 static const char *TAG = "app";  /**< Log tag for application messages */
 
 /**
@@ -73,9 +70,6 @@ static const char *TAG = "app";  /**< Log tag for application messages */
  */
 void app_main(void) {
     ESP_LOGI(TAG, "ESP32-S3 Dual USB FW boot - vPT-A4.2");
-
-    /* Initialize USB descriptors (custom VID/PID and strings) */
-    usb_descriptors_init();
 
     /* Initialize LED auto-probe system */
     if (led_autoprobe_init() != ESP_OK) {

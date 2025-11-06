@@ -214,7 +214,14 @@ bool usb_device_init(void) {
             .priority = 5,
             .xCoreID = 0,
         },
-        .descriptor = {0},  /* Use default descriptor */
+        .descriptor = {
+            .device = NULL,
+            .qualifier = NULL,
+            .string = NULL,
+            .string_count = 0,
+            .full_speed_config = NULL,
+            .high_speed_config = NULL,
+        },
         .event_cb = NULL,
         .event_arg = NULL,
     };

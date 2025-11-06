@@ -1,0 +1,7 @@
+# CMakeLists.txt for WS2812B example
+
+cmake_minimum_required(VERSION 3.16)
+
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+
+project(ws2812b_example)

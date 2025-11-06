@@ -16,6 +16,7 @@
 #include "nvs.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "esp_mac.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -64,6 +65,54 @@ static int parse_pin_list(const char *str, int *out, int max_pins) {
     }
 
     return count;
+}
+
+/**
+ * @brief Get GPIO pin based on chip MAC address
+ *
+ * Maps specific ESP32-S3 boards to their correct RGB GPIO pins using MAC address.
+ * This allows automatic detection without relying on unreliable GPIO probing.
+ * If MAC is not recognized, defaults to GPIO 38 (Espressif standard).
+ *
+ * @return GPIO pin number (48 for COM11, 38 for unknown/default)
+ */
+static int get_gpio_from_mac_address(void) {
+    uint8_t mac[6];
+    esp_read_mac(mac, ESP_MAC_WIFI_STA);
+
+    char mac_str[18];
+    snprintf(mac_str, sizeof(mac_str), "%02x:%02x:%02x:%02x:%02x:%02x",
+             mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+
+    ESP_LOGI(TAG, "Chip MAC address: %s", mac_str);
+
+    /* MAC address to GPIO mapping table */
+    /* Add your board MAC addresses here */
+    struct {
+        const char *mac;
+        int gpio;
+        const char *board_name;
+    } mac_gpio_map[] = {
+        /* COM11: EWeAct ESP32-S3-DevKitC-1 (USB-OTG pad soldered) */
+        {"48:ca:43:af:1e:40", 48, "EWeAct ESP32-S3-DevKitC-1 (COM11)"},
+
+        /* COM14: Espressif DevKitC-1-N8R8 (factory wired) */
+        {"98:a3:16:f0:6c:64", 38, "Espressif DevKitC-1-N8R8 (COM14)"},
+    };
+
+    int num_entries = sizeof(mac_gpio_map) / sizeof(mac_gpio_map[0]);
+
+    for (int i = 0; i < num_entries; i++) {
+        if (strcmp(mac_str, mac_gpio_map[i].mac) == 0) {
+            ESP_LOGI(TAG, "✓ MAC matched: %s → GPIO %d",
+                     mac_gpio_map[i].board_name, mac_gpio_map[i].gpio);
+            return mac_gpio_map[i].gpio;
+        }
+    }
+
+    /* MAC not in mapping table - use GPIO 38 as default (Espressif standard) */
+    ESP_LOGW(TAG, "MAC address not in mapping table - using default GPIO 38 (Espressif standard)");
+    return 38;
 }
 
 /**
@@ -124,7 +173,7 @@ esp_err_t led_autoprobe_init(void) {
 }
 
 /**
- * @brief Resolve WS2812 GPIO pin with auto-detection and NVS persistence
+ * @brief Resolve WS2812 GPIO pin with MAC address detection, NVS persistence, and fallback
  */
 int led_autoprobe_resolve_gpio(void) {
     if (!g_initialized) {
@@ -144,22 +193,37 @@ int led_autoprobe_resolve_gpio(void) {
     force_reprobe = CONFIG_RGB_WS2812_FORCE_REPROBE;
 #endif
 
-    /* Try to read saved GPIO from NVS (unless force re-probe is enabled) */
+    /* Step 1: Try MAC address-based detection (most reliable) */
+    ESP_LOGI(TAG, "Step 1: Attempting MAC address-based GPIO detection...");
+    int mac_gpio = get_gpio_from_mac_address();
+    if (mac_gpio >= 0) {
+        ESP_LOGI(TAG, "✓ MAC address matched! Using GPIO %d", mac_gpio);
+        g_detected_gpio = mac_gpio;
+
+        /* Save to NVS for reference */
+        esp_err_t err = nvs_set_i32(g_nvs_handle, NVS_KEY_GPIO, mac_gpio);
+        if (err == ESP_OK) {
+            nvs_commit(g_nvs_handle);
+        }
+        return g_detected_gpio;
+    }
+
+    /* Step 2: Try to read saved GPIO from NVS (unless force re-probe is enabled) */
     if (!force_reprobe) {
+        ESP_LOGI(TAG, "Step 2: Checking NVS for previously saved GPIO...");
         int32_t saved_gpio = -1;
         esp_err_t err = nvs_get_i32(g_nvs_handle, NVS_KEY_GPIO, &saved_gpio);
         if (err == ESP_OK && saved_gpio >= 0 && saved_gpio <= 48) {
-            ESP_LOGI(TAG, "Using saved RGB GPIO from NVS: %d", saved_gpio);
+            ESP_LOGI(TAG, "✓ Using saved RGB GPIO from NVS: %d", saved_gpio);
             g_detected_gpio = (int)saved_gpio;
             return g_detected_gpio;
         }
     }
 
-    /* Auto-probe if enabled */
+    /* Step 3: Auto-probe if enabled */
+    ESP_LOGI(TAG, "Step 3: Starting auto-probe for WS2812 GPIO pin...");
 #ifdef CONFIG_RGB_WS2812_AUTOPROBE
     if (CONFIG_RGB_WS2812_AUTOPROBE) {
-        ESP_LOGI(TAG, "Starting auto-probe for WS2812 GPIO pin...");
-
         /* Parse candidate pins */
         int candidates[8];
         int num_candidates = parse_pin_list(CONFIG_RGB_WS2812_AUTOPROBE_CANDIDATES, candidates, 8);
@@ -190,9 +254,9 @@ int led_autoprobe_resolve_gpio(void) {
     }
 #endif
 
-    /* Fallback to default GPIO */
+    /* Step 4: Fallback to default GPIO */
     int default_gpio = CONFIG_RGB_WS2812_GPIO_DEFAULT;
-    ESP_LOGI(TAG, "Using default RGB GPIO: %d", default_gpio);
+    ESP_LOGI(TAG, "Step 4: Using default RGB GPIO: %d", default_gpio);
     g_detected_gpio = default_gpio;
     return g_detected_gpio;
 }
@@ -250,8 +314,13 @@ int led_autoprobe_get_diagnostics(char *buf, size_t buf_size) {
         return 0;
     }
 
+    uint8_t mac[6];
+    esp_read_mac(mac, ESP_MAC_WIFI_STA);
+
     int len = 0;
     len += snprintf(buf + len, buf_size - len, "LED Auto-Probe Diagnostics:\n");
+    len += snprintf(buf + len, buf_size - len, "  Chip MAC: %02x:%02x:%02x:%02x:%02x:%02x\n",
+                    mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
     len += snprintf(buf + len, buf_size - len, "  Initialized: %s\n", g_initialized ? "yes" : "no");
     len += snprintf(buf + len, buf_size - len, "  Detected GPIO: %d\n", g_detected_gpio);
     len += snprintf(buf + len, buf_size - len, "  Default GPIO: %d\n", CONFIG_RGB_WS2812_GPIO_DEFAULT);
