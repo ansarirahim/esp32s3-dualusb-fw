@@ -313,7 +313,7 @@ esp_err_t fs_mkfs_usb_fat_with_label(const char *drv, const char *label) {
  * @brief Delete all files recursively
  */
 static esp_err_t delete_recursive(const char *path) {
-    DIR dir;
+    FF_DIR dir;
     FILINFO fno;
 
     if (f_opendir(&dir, path) != FR_OK) {
@@ -325,7 +325,7 @@ static esp_err_t delete_recursive(const char *path) {
             break;
         }
 
-        char full[256];
+        char full[512];
         snprintf(full, sizeof(full), "%s/%s", path, fno.fname);
 
         if (fno.fattrib & AM_DIR) {
@@ -406,7 +406,7 @@ static esp_err_t copy_file(const char *src, const char *dst) {
  * @brief Copy directory tree recursively
  */
 esp_err_t fs_copy_tree(const char *src_root, const char *dst_root) {
-    DIR dir;
+    FF_DIR dir;
     FILINFO fno;
 
     if (f_opendir(&dir, src_root) != FR_OK) {
@@ -419,7 +419,7 @@ esp_err_t fs_copy_tree(const char *src_root, const char *dst_root) {
             break;
         }
 
-        char s[256], d[256];
+        char s[512], d[512];
         snprintf(s, sizeof(s), "%s/%s", src_root, fno.fname);
         snprintf(d, sizeof(d), "%s/%s", dst_root, fno.fname);
 
