@@ -8,4 +8,4 @@
     "led_autoprobe.c"
     "usb_host_automator.c"
 INCLUDE_DIRS "."
-REQUIRES esp_tinyusb usb nvs_flash led_strip)
+REQUIRES esp_tinyusb usb nvs_flash fatfs wear_levelling)

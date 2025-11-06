@@ -11,6 +11,8 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stddef.h>
+#include "esp_err.h"
 
 /* Mount point for internal FATFS volume */
 #define MOUNT_POINT "/storage"
